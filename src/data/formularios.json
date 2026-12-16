@@ -1,0 +1,522 @@
+{
+  "aviso": "Os dados informados serão usados para {finalidade}, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Responsável pelos dados: [PREENCHER: nome da instituição]. Para pedir acesso, correção ou exclusão dos seus dados, escreva para [PREENCHER: e-mail do programa].",
+  "formularios": [
+    {
+      "id": "alunos",
+      "aba": "Site - Alunos",
+      "prefixo": "ALU",
+      "titulo": "Inscrição de alunos",
+      "nomeCurto": "inscrição de aluno",
+      "finalidade": "organizar as inscrições e a participação no PROEX",
+      "assunto": "Recebemos a sua inscrição",
+      "botao": "Enviar inscrição",
+      "sucesso": {
+        "titulo": "Inscrição recebida",
+        "texto": "Obrigado pelo interesse no PROEX. Guarde o número abaixo para acompanhar a sua inscrição.",
+        "passos": [
+          [
+            "Análise da inscrição",
+            "A coordenação confere os dados e as suas áreas de interesse."
+          ],
+          [
+            "Contato com você",
+            "Você recebe as próximas orientações pelo e-mail informado."
+          ],
+          [
+            "Início nas atividades",
+            "Você entra em uma equipe e começa a trabalhar em um desafio real."
+          ]
+        ]
+      },
+      "etapas": [
+        {
+          "rotulo": "Você",
+          "titulo": "Seus dados",
+          "dica": "Usamos esses dados para falar com você sobre a inscrição.",
+          "campos": [
+            {
+              "nome": "nome",
+              "rotulo": "Nome completo",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "auto": "name"
+            },
+            {
+              "nome": "email",
+              "rotulo": "E-mail",
+              "tipo": "email",
+              "obrigatorio": true,
+              "meia": true
+            },
+            {
+              "nome": "tel",
+              "rotulo": "Telefone / WhatsApp",
+              "tipo": "tel",
+              "meia": true
+            },
+            {
+              "nome": "curso",
+              "rotulo": "Curso",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "meia": true,
+              "placeholder": "Ex.: Engenharia Civil"
+            },
+            {
+              "nome": "ingresso",
+              "rotulo": "Ano de ingresso",
+              "tipo": "ano",
+              "obrigatorio": true,
+              "meia": true,
+              "placeholder": "Ex.: 2024"
+            }
+          ]
+        },
+        {
+          "rotulo": "Interesses",
+          "titulo": "Seus interesses",
+          "dica": "Escolha quantas áreas quiser. Isso ajuda a montar equipes com afinidade.",
+          "campos": [
+            {
+              "nome": "areas",
+              "rotulo": "Áreas de interesse",
+              "tipo": "multi",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha pelo menos uma área.",
+              "opcoes": [
+                {
+                  "valor": "Pessoas em situação de vulnerabilidade",
+                  "titulo": "Vulnerabilidade social",
+                  "icone": "maos"
+                },
+                {
+                  "valor": "Meio ambiente",
+                  "titulo": "Meio ambiente",
+                  "icone": "folha"
+                },
+                {
+                  "valor": "Saúde",
+                  "titulo": "Saúde",
+                  "icone": "saude"
+                },
+                {
+                  "valor": "Educação",
+                  "titulo": "Educação",
+                  "icone": "livro"
+                },
+                {
+                  "valor": "Setor privado (empresas)",
+                  "titulo": "Setor privado",
+                  "icone": "loja"
+                },
+                {
+                  "valor": "Outro",
+                  "titulo": "Outra área",
+                  "icone": "mais",
+                  "outro": true
+                }
+              ]
+            },
+            {
+              "nome": "sobre",
+              "rotulo": "Conte um pouco sobre você e por que quer participar",
+              "rotuloCurto": "Sobre você",
+              "tipo": "paragrafo",
+              "max": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servidores",
+      "aba": "Site - Servidores",
+      "prefixo": "SER",
+      "titulo": "Inscrição de servidores",
+      "nomeCurto": "inscrição de servidor",
+      "finalidade": "organizar a participação dos servidores no PROEX",
+      "assunto": "Recebemos a sua inscrição",
+      "botao": "Enviar inscrição",
+      "sucesso": {
+        "titulo": "Inscrição recebida",
+        "texto": "Obrigado por apoiar o PROEX. Guarde o número abaixo para acompanhar a sua inscrição.",
+        "passos": [
+          [
+            "Análise da inscrição",
+            "A coordenação avalia a forma de participação que você escolheu."
+          ],
+          [
+            "Alinhamento",
+            "Entramos em contato pelo e-mail informado para combinar os próximos passos."
+          ],
+          [
+            "Trabalho com as equipes",
+            "Você orienta estudantes ou desenvolve a ação que propôs."
+          ]
+        ]
+      },
+      "etapas": [
+        {
+          "rotulo": "Você",
+          "titulo": "Seus dados",
+          "dica": "Docentes e técnicos administrativos podem participar.",
+          "campos": [
+            {
+              "nome": "nome",
+              "rotulo": "Nome completo",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "auto": "name"
+            },
+            {
+              "nome": "email",
+              "rotulo": "E-mail institucional",
+              "tipo": "email",
+              "obrigatorio": true
+            },
+            {
+              "nome": "cargo",
+              "rotulo": "Cargo",
+              "tipo": "escolha",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha o seu cargo.",
+              "opcoes": [
+                {
+                  "valor": "Docente",
+                  "titulo": "Docente"
+                },
+                {
+                  "valor": "Técnico administrativo",
+                  "titulo": "Técnico administrativo"
+                },
+                {
+                  "valor": "Outro",
+                  "titulo": "Outro",
+                  "outro": true
+                }
+              ]
+            },
+            {
+              "nome": "setor",
+              "rotulo": "Departamento ou setor",
+              "tipo": "texto",
+              "obrigatorio": true
+            }
+          ]
+        },
+        {
+          "rotulo": "Participação",
+          "titulo": "Como você quer participar?",
+          "dica": "Você pode orientar equipes de estudantes, propor uma ação de extensão ou as duas coisas.",
+          "campos": [
+            {
+              "nome": "modo",
+              "rotulo": "Como deseja participar?",
+              "rotuloCurto": "Participação",
+              "tipo": "escolha",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha como deseja participar.",
+              "opcoes": [
+                {
+                  "valor": "Orientar equipes",
+                  "titulo": "Orientar equipes",
+                  "desc": "Acompanhar estudantes em um desafio"
+                },
+                {
+                  "valor": "Propor ação de extensão",
+                  "titulo": "Propor uma ação",
+                  "desc": "Levar uma ideia da sua área"
+                },
+                {
+                  "valor": "Ambos",
+                  "titulo": "As duas coisas",
+                  "desc": "Orientar e propor"
+                }
+              ]
+            },
+            {
+              "nome": "areas",
+              "rotulo": "Áreas de atuação ou interesse",
+              "rotuloCurto": "Áreas",
+              "tipo": "multi",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha pelo menos uma área.",
+              "opcoes": [
+                {
+                  "valor": "Pessoas em situação de vulnerabilidade",
+                  "titulo": "Vulnerabilidade social",
+                  "icone": "maos"
+                },
+                {
+                  "valor": "Meio ambiente",
+                  "titulo": "Meio ambiente",
+                  "icone": "folha"
+                },
+                {
+                  "valor": "Saúde",
+                  "titulo": "Saúde",
+                  "icone": "saude"
+                },
+                {
+                  "valor": "Educação",
+                  "titulo": "Educação",
+                  "icone": "livro"
+                },
+                {
+                  "valor": "Setor privado (empresas)",
+                  "titulo": "Setor privado",
+                  "icone": "loja"
+                },
+                {
+                  "valor": "Outro",
+                  "titulo": "Outra área",
+                  "icone": "mais",
+                  "outro": true
+                }
+              ]
+            },
+            {
+              "nome": "proposta",
+              "rotulo": "Se deseja propor uma ação, descreva brevemente",
+              "rotuloCurto": "Proposta de ação",
+              "tipo": "paragrafo",
+              "max": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desafios",
+      "aba": "Site - Desafios",
+      "prefixo": "DES",
+      "titulo": "Cadastre um desafio",
+      "nomeCurto": "desafio",
+      "finalidade": "analisar e desenvolver o desafio no PROEX",
+      "assunto": "Recebemos o seu desafio",
+      "botao": "Enviar desafio",
+      "sucesso": {
+        "titulo": "Desafio recebido",
+        "texto": "Obrigado por confiar o seu desafio ao PROEX. Guarde o número abaixo para acompanhar o cadastro.",
+        "passos": [
+          [
+            "Análise pela coordenação",
+            "A equipe do PROEX lê o cadastro e avalia como a universidade pode ajudar."
+          ],
+          [
+            "Contato com você",
+            "Falamos com você pelo e-mail informado para entender melhor o problema."
+          ],
+          [
+            "Trabalho em conjunto",
+            "Estudantes e servidores desenvolvem a solução junto com você."
+          ]
+        ]
+      },
+      "etapas": [
+        {
+          "rotulo": "Você",
+          "titulo": "Quem está cadastrando?",
+          "dica": "Usamos esses dados só para falar com você sobre o desafio. Não precisa de conta da universidade.",
+          "campos": [
+            {
+              "nome": "perfil",
+              "rotulo": "Você está cadastrando como",
+              "rotuloCurto": "Cadastrando como",
+              "tipo": "cartoes",
+              "obrigatorio": true,
+              "colunas": 2,
+              "msg": "Escolha como você está cadastrando.",
+              "opcoes": [
+                {
+                  "valor": "Pessoa física",
+                  "titulo": "Pessoa física",
+                  "desc": "Você, sua família ou um grupo de vizinhos",
+                  "icone": "pessoa"
+                },
+                {
+                  "valor": "Organização social / ONG / associação",
+                  "titulo": "Organização social",
+                  "desc": "ONG, associação, coletivo ou projeto social",
+                  "icone": "grupo"
+                },
+                {
+                  "valor": "Órgão público",
+                  "titulo": "Órgão público",
+                  "desc": "Prefeitura, escola, unidade de saúde",
+                  "icone": "predio"
+                },
+                {
+                  "valor": "Empresa",
+                  "titulo": "Empresa",
+                  "desc": "Negócio, cooperativa ou empreendimento",
+                  "icone": "maleta"
+                }
+              ]
+            },
+            {
+              "nome": "nome",
+              "rotulo": "Seu nome",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "auto": "name"
+            },
+            {
+              "nome": "org",
+              "rotulo": "Nome da organização ou empresa",
+              "rotuloCurto": "Organização",
+              "tipo": "texto",
+              "auto": "organization",
+              "mostrarSe": {
+                "campo": "perfil",
+                "diferente": "Pessoa física"
+              }
+            },
+            {
+              "nome": "email",
+              "rotulo": "E-mail para contato",
+              "rotuloCurto": "E-mail",
+              "tipo": "email",
+              "obrigatorio": true,
+              "meia": true
+            },
+            {
+              "nome": "tel",
+              "rotulo": "Telefone / WhatsApp",
+              "tipo": "tel",
+              "meia": true
+            }
+          ]
+        },
+        {
+          "rotulo": "O desafio",
+          "titulo": "Conte qual é o desafio",
+          "dica": "Não precisa de linguagem técnica: escreva como você explicaria para um vizinho.",
+          "campos": [
+            {
+              "nome": "tipo",
+              "rotulo": "Tipo de desafio",
+              "rotuloCurto": "Tipo",
+              "tipo": "cartoes",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha o tipo de desafio.",
+              "opcoes": [
+                {
+                  "valor": "Social: pessoas em situação de vulnerabilidade",
+                  "titulo": "Vulnerabilidade social",
+                  "icone": "maos"
+                },
+                {
+                  "valor": "Social: meio ambiente",
+                  "titulo": "Meio ambiente",
+                  "icone": "folha"
+                },
+                {
+                  "valor": "Social: saúde",
+                  "titulo": "Saúde",
+                  "icone": "saude"
+                },
+                {
+                  "valor": "Social: educação",
+                  "titulo": "Educação",
+                  "icone": "livro"
+                },
+                {
+                  "valor": "Social: outro",
+                  "titulo": "Outro tema social",
+                  "icone": "mais"
+                },
+                {
+                  "valor": "Privado (empresa ou empreendimento)",
+                  "titulo": "Setor privado",
+                  "icone": "loja"
+                }
+              ]
+            },
+            {
+              "nome": "titulo",
+              "rotulo": "Título curto do desafio",
+              "rotuloCurto": "Título",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "max": 90,
+              "placeholder": "Ex.: Falta de reforço escolar no bairro"
+            },
+            {
+              "nome": "problema",
+              "rotulo": "Descreva o problema",
+              "rotuloCurto": "Problema",
+              "tipo": "paragrafo",
+              "obrigatorio": true,
+              "max": 2000,
+              "sub": "O que acontece, desde quando e com que frequência."
+            },
+            {
+              "nome": "afetados",
+              "rotulo": "Quem é afetado por esse problema?",
+              "rotuloCurto": "Quem é afetado",
+              "tipo": "paragrafo",
+              "obrigatorio": true,
+              "max": 1000,
+              "linhas": 3,
+              "sub": "Por exemplo: crianças de 6 a 10 anos, moradores de uma rua, pequenos produtores."
+            },
+            {
+              "nome": "local",
+              "rotulo": "Onde o problema acontece?",
+              "rotuloCurto": "Onde acontece",
+              "tipo": "texto",
+              "obrigatorio": true,
+              "placeholder": "Bairro e cidade"
+            }
+          ]
+        },
+        {
+          "rotulo": "Prazo",
+          "titulo": "Prazo e contexto",
+          "dica": "Isso ajuda a coordenação a planejar com quais turmas e projetos o desafio combina.",
+          "campos": [
+            {
+              "nome": "urgencia",
+              "rotulo": "Qual é a urgência?",
+              "rotuloCurto": "Urgência",
+              "tipo": "escolha",
+              "obrigatorio": true,
+              "colunas": 3,
+              "msg": "Escolha a urgência do desafio.",
+              "opcoes": [
+                {
+                  "valor": "Urgente (próximos 3 meses)",
+                  "titulo": "Urgente",
+                  "desc": "Nos próximos 3 meses"
+                },
+                {
+                  "valor": "Médio prazo (até 1 ano)",
+                  "titulo": "Médio prazo",
+                  "desc": "Em até 1 ano"
+                },
+                {
+                  "valor": "Sem prazo definido",
+                  "titulo": "Sem prazo",
+                  "desc": "Não há data definida"
+                }
+              ]
+            },
+            {
+              "nome": "tentativas",
+              "rotulo": "Já foi tentada alguma solução? Qual?",
+              "rotuloCurto": "Soluções já tentadas",
+              "tipo": "paragrafo",
+              "max": 1500
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

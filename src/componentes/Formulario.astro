@@ -1,0 +1,603 @@
+---
+import { ENDPOINT } from '../config';
+import { prepararFormulario } from '../lib/formularios/preparar';
+import { ehEscolha, type Campo, type IdFormulario } from '../lib/formularios/tipos';
+import Texto from './Texto.astro';
+
+interface Props {
+  id: IdFormulario;
+}
+const { id } = Astro.props;
+const def = prepararFormulario(id);
+const p = (s: string) => `f-${id}-${s}`;
+
+// Configuração mínima para o script do navegador (sem textos longos).
+const cfg = {
+  id,
+  prefixo: def.prefixo,
+  botao: def.botao,
+  endpoint: ENDPOINT,
+  etapas: def.etapas.map((e) => ({ rotulo: e.rotulo, campos: e.campos.map((c) => c.nome) })),
+  campos: def.etapas.flatMap((e) => e.campos),
+};
+const cfgJson = JSON.stringify(cfg).replace(/</g, '\\u003c');
+
+// Campos "meia" vão em pares lado a lado.
+function agrupar(campos: Campo[]): Campo[][] {
+  const grupos: Campo[][] = [];
+  let par: Campo[] = [];
+  for (const c of campos) {
+    if (c.meia) {
+      par.push(c);
+      if (par.length === 2) (grupos.push(par), (par = []));
+    } else {
+      if (par.length) (grupos.push(par), (par = []));
+      grupos.push([c]);
+    }
+  }
+  if (par.length) grupos.push(par);
+  return grupos;
+}
+const tipoInput = (c: Campo) => (c.tipo === 'email' ? 'email' : c.tipo === 'tel' ? 'tel' : 'text');
+const extras = (c: Campo): Record<string, any> =>
+  c.tipo === 'email'
+    ? { autocomplete: 'email', inputmode: 'email', placeholder: c.placeholder ?? 'nome@provedor.com' }
+    : c.tipo === 'tel'
+      ? { autocomplete: 'tel', inputmode: 'tel', placeholder: c.placeholder ?? '(16) 99999-0000' }
+      : c.tipo === 'ano'
+        ? { inputmode: 'numeric', maxlength: 4, placeholder: c.placeholder }
+        : { autocomplete: c.auto, placeholder: c.placeholder };
+const descritores = (c: Campo) => [c.sub ? p(`${c.nome}-sub`) : '', p(`${c.nome}-err`)].filter(Boolean).join(' ');
+const totalEtapas = def.etapas.length + 1;
+---
+<div class="formulario" data-formulario={id}>
+  <script type="application/json" data-config set:html={cfgJson} />
+
+  <noscript>
+    <p class="sem-js">Para preencher este formulário, ative o JavaScript no seu navegador.</p>
+  </noscript>
+
+  <form id={p('form')} class="form" novalidate aria-label={def.titulo}>
+    <ol class="indicador" aria-label="Etapas do formulário">
+      {
+        [...def.etapas.map((e) => e.rotulo), 'Revisão'].map((rotulo, i) => (
+          <li>
+            <button type="button" data-ir={i} tabindex="-1" disabled>
+              <span class="indicador-num" aria-hidden="true">{i + 1}</span>
+              <span class="indicador-rotulo">{rotulo}</span>
+              <span class="visualmente-oculto"> (etapa {i + 1} de {totalEtapas})</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      def.etapas.map((e, i) => (
+        <section class="etapa" data-etapa={i} aria-labelledby={p(`h${i}`)} hidden={i > 0}>
+          <h3 id={p(`h${i}`)} tabindex="-1">{e.titulo}</h3>
+          <p class="dica">{e.dica}</p>
+          {agrupar(e.campos).map((grupo) => (
+            <div class:list={['linha-campos', { dupla: grupo.length === 2 }]}>
+              {grupo.map((c) =>
+                ehEscolha(c) ? (
+                  <fieldset class="campo" data-campo={c.nome} hidden={!!c.mostrarSe}>
+                    <legend>
+                      {c.rotulo}
+                      {c.obrigatorio ? <span class="obrig" aria-hidden="true">*</span> : <span class="opcional"> (opcional)</span>}
+                      {c.tipo === 'multi' && <span class="opcional"> (pode marcar mais de uma)</span>}
+                    </legend>
+                    <div class:list={['opcoes', `opcoes--${c.tipo}`]} style={`--colunas:${c.colunas ?? 2}`}>
+                      {c.opcoes!.map((o, k) => (
+                        <label class:list={['opcao', { 'com-icone': !!o.icone }]}>
+                          <input
+                            type={c.tipo === 'multi' ? 'checkbox' : 'radio'}
+                            name={c.nome}
+                            value={o.valor}
+                            aria-describedby={k === 0 ? p(`${c.nome}-err`) : undefined}
+                          />
+                          {o.icone && (
+                            <span class="opcao-icone" aria-hidden="true">
+                              <svg width="24" height="24"><use href={`#i-${o.icone}`} /></svg>
+                            </span>
+                          )}
+                          <span class="opcao-texto">
+                            <span class="opcao-titulo">{o.titulo}</span>
+                            {o.desc && <span class="opcao-desc">{o.desc}</span>}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                    <p class="erro" id={p(`${c.nome}-err`)} aria-live="polite" />
+                    {c.opcoes!.some((o) => o.outro) && (
+                      <div class="campo campo-outro" data-outro={c.nome} hidden>
+                        <label for={p(`${c.nome}_outro`)}>
+                          Qual?<span class="obrig" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" id={p(`${c.nome}_outro`)} name={`${c.nome}_outro`} maxlength="200" aria-describedby={p(`${c.nome}_outro-err`)} />
+                        <p class="erro" id={p(`${c.nome}_outro-err`)} aria-live="polite" />
+                      </div>
+                    )}
+                  </fieldset>
+                ) : (
+                  <div class="campo" data-campo={c.nome} hidden={!!c.mostrarSe}>
+                    <label for={p(c.nome)}>
+                      {c.rotulo}
+                      {c.obrigatorio ? <span class="obrig" aria-hidden="true">*</span> : <span class="opcional"> (opcional)</span>}
+                      {c.max && <span class="contador" data-contador={c.nome} aria-hidden="true" />}
+                    </label>
+                    {c.sub && <p class="sub" id={p(`${c.nome}-sub`)}>{c.sub}</p>}
+                    {c.tipo === 'paragrafo' ? (
+                      <textarea id={p(c.nome)} name={c.nome} rows={c.linhas ?? 4} maxlength={c.max} placeholder={c.placeholder} aria-describedby={descritores(c)} />
+                    ) : (
+                      <input type={tipoInput(c)} id={p(c.nome)} name={c.nome} maxlength={c.max} aria-describedby={descritores(c)} {...extras(c)} />
+                    )}
+                    <p class="erro" id={p(`${c.nome}-err`)} aria-live="polite" />
+                  </div>
+                ),
+              )}
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="etapa" data-etapa={def.etapas.length} data-revisao aria-labelledby={p('hrev')} hidden>
+      <h3 id={p('hrev')} tabindex="-1">Confira antes de enviar</h3>
+      <p class="dica">Se algo estiver errado, use Editar na parte correspondente.</p>
+      <div class="resumo" data-resumo></div>
+      <p class="aviso-dados"><Texto texto={def.aviso} /></p>
+      <div class="campo" data-campo="aceite">
+        <label class="aceite">
+          <input type="checkbox" id={p('aceite')} name="aceite" aria-describedby={p('aceite-err')} />
+          <span>Li o aviso sobre os dados e autorizo o uso deles para fins do programa.</span>
+        </label>
+        <p class="erro" id={p('aceite-err')} aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="acoes">
+      <button type="button" class="botao botao--contorno" data-voltar hidden>Voltar</button>
+      <button type="button" class="botao" data-avancar>Avançar</button>
+      <button type="submit" class="botao" data-enviar hidden>{def.botao}</button>
+    </div>
+    <p class="estado-rascunho" data-rascunho aria-live="polite"></p>
+  </form>
+
+  <section class="fim" data-fim aria-labelledby={p('hfim')} hidden>
+    <h3 id={p('hfim')} tabindex="-1">{def.sucesso.titulo}</h3>
+    <p>{def.sucesso.texto}</p>
+    <div class="protocolo">
+      <p>Protocolo <strong data-protocolo></strong></p>
+      <button type="button" class="botao botao--contorno" data-copiar>Copiar</button>
+    </div>
+    <p class="aviso-demo" data-aviso-envio></p>
+    <ol class="proximos">
+      {def.sucesso.passos.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+    </ol>
+    <button type="button" class="botao botao--contorno" data-outro-envio>Fazer outro envio</button>
+  </section>
+</div>
+
+<script>
+  import { iniciarFormulario } from '../scripts/formulario';
+  document.querySelectorAll<HTMLElement>('[data-formulario]').forEach(iniciarFormulario);
+</script>
+
+<style>
+  .formulario {
+    --borda: 2px solid var(--nevoa);
+    max-width: 52rem;
+  }
+  .sem-js {
+    padding: var(--esp-5);
+    border-left: var(--traco) solid var(--roxo);
+    background: var(--nevoa-clara);
+    font-weight: 600;
+  }
+  :global(html:not(.js)) .form {
+    display: none;
+  }
+
+  /* Indicador de etapas: placas numeradas */
+  .indicador {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: var(--esp-2);
+    margin: 0 0 var(--esp-6);
+    padding: 0;
+    list-style: none;
+  }
+  .indicador button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: var(--esp-2) 0;
+    border: 0;
+    border-top: var(--traco) solid var(--nevoa);
+    background: none;
+    color: var(--cinza);
+    font: inherit;
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+  .indicador button:not(:disabled) {
+    cursor: pointer;
+    color: var(--preto);
+  }
+  .indicador button:not(:disabled):hover .indicador-rotulo {
+    text-decoration: underline;
+  }
+  .indicador [data-feito] button {
+    border-top-color: var(--roxo);
+  }
+  .indicador [aria-current='step'] button {
+    border-top-color: var(--roxo);
+    color: var(--roxo);
+    font-weight: 700;
+  }
+  .indicador-num {
+    font-weight: 800;
+    font-stretch: var(--largura-titulo);
+    font-size: 1.25rem;
+  }
+  @media (max-width: 39.99rem) {
+    .indicador li:not([aria-current='step']) .indicador-rotulo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .etapa h3 {
+    font-size: var(--fs-h3);
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+    margin-bottom: var(--esp-2);
+  }
+  .etapa h3:focus {
+    outline: none;
+  }
+  .dica {
+    color: var(--cinza);
+    margin-bottom: var(--esp-6);
+  }
+
+  .linha-campos {
+    display: grid;
+    gap: var(--esp-5);
+    margin-bottom: var(--esp-5);
+  }
+  @media (min-width: 40rem) {
+    .linha-campos.dupla {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .campo[hidden] {
+    display: none;
+  }
+  fieldset.campo {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label,
+  legend {
+    display: block;
+    font-weight: 650;
+    margin-bottom: var(--esp-2);
+    padding: 0;
+  }
+  .obrig {
+    color: var(--roxo);
+    margin-left: 0.15em;
+  }
+  .opcional {
+    font-weight: 400;
+    color: var(--cinza);
+  }
+  .contador {
+    float: right;
+    font-weight: 400;
+    font-size: var(--fs-peq);
+    color: var(--cinza);
+  }
+  .sub {
+    margin: calc(var(--esp-1) * -1) 0 var(--esp-2);
+    font-size: 1rem;
+    color: var(--cinza);
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    border: var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    color: var(--preto);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+  textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--cinza);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--azul);
+    outline-offset: 0;
+  }
+  ::placeholder {
+    color: #6b7280;
+  }
+  [aria-invalid='true'] {
+    border-color: var(--roxo-escuro) !important;
+    border-width: 3px !important;
+  }
+  .erro {
+    margin: var(--esp-2) 0 0;
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--roxo-escuro);
+  }
+  .erro:empty {
+    display: none;
+  }
+  .erro::before {
+    content: '! ';
+    display: inline-grid;
+    place-items: center;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.35em;
+    border-radius: 50%;
+    background: var(--roxo-escuro);
+    color: var(--branco);
+    font-size: 0.85em;
+  }
+
+  /* Opções: placas clicáveis */
+  .opcoes {
+    display: grid;
+    gap: var(--esp-2);
+  }
+  @media (min-width: 40rem) {
+    .opcoes--cartoes,
+    .opcoes--multi {
+      grid-template-columns: repeat(min(var(--colunas), 3), minmax(0, 1fr));
+    }
+    .opcoes--escolha {
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    }
+  }
+  .opcao {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-3);
+    margin: 0;
+    padding: var(--esp-3) var(--esp-4);
+    border: var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .opcao:hover {
+    border-color: var(--cinza);
+  }
+  .opcao input {
+    margin: 0.2rem 0 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    accent-color: var(--roxo);
+  }
+  .opcao:has(input:checked) {
+    border-color: var(--roxo);
+    background: #f4effc;
+    box-shadow: inset 0 0 0 1px var(--roxo);
+  }
+  .opcao:has(input:focus-visible) {
+    outline: 3px solid var(--azul);
+    outline-offset: 2px;
+  }
+  .opcao input:focus-visible {
+    outline: none;
+  }
+  .opcao-icone {
+    flex: none;
+    color: var(--roxo);
+  }
+  .opcao-texto {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .opcao-titulo {
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .opcao-desc {
+    font-size: 0.9375rem;
+    color: var(--cinza);
+    line-height: 1.35;
+  }
+  .campo-outro {
+    margin-top: var(--esp-4);
+    max-width: 28rem;
+  }
+
+  /* Revisão */
+  .resumo :global(section) {
+    padding-block: var(--esp-4);
+    border-top: 1px solid var(--nevoa);
+  }
+  .resumo :global(header) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--esp-4);
+    margin-bottom: var(--esp-2);
+  }
+  .resumo :global(h4) {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .resumo :global(.editar) {
+    border: 0;
+    background: none;
+    padding: var(--esp-1);
+    color: var(--roxo);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .resumo :global(dl) {
+    margin: 0;
+    display: grid;
+    gap: var(--esp-2);
+  }
+  .resumo :global(dl > div) {
+    display: grid;
+    gap: 0 var(--esp-4);
+  }
+  @media (min-width: 40rem) {
+    .resumo :global(dl > div) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+  .resumo :global(dt) {
+    color: var(--cinza);
+  }
+  .resumo :global(dd) {
+    margin: 0;
+    white-space: pre-line;
+  }
+  .resumo :global(dd.vazio) {
+    color: var(--cinza);
+  }
+  .aviso-dados {
+    margin-top: var(--esp-5);
+    padding: var(--esp-4) var(--esp-5);
+    background: var(--nevoa-clara);
+    font-size: 1rem;
+  }
+  .aceite {
+    display: flex;
+    gap: var(--esp-3);
+    align-items: flex-start;
+    margin-top: var(--esp-4);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .aceite input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    flex: none;
+    accent-color: var(--roxo);
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-3);
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-5);
+    border-top: 1px solid var(--nevoa);
+  }
+  .acoes [data-avancar],
+  .acoes [data-enviar] {
+    margin-left: auto;
+  }
+  .acoes [hidden] {
+    display: none;
+  }
+  .estado-rascunho {
+    margin-top: var(--esp-3);
+    font-size: var(--fs-peq);
+    color: var(--cinza);
+  }
+
+  /* Tela final */
+  .fim h3 {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    margin-bottom: var(--esp-3);
+  }
+  .fim h3:focus {
+    outline: none;
+  }
+  .protocolo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    margin-block: var(--esp-5);
+    padding: var(--esp-5);
+    background: var(--roxo-noite);
+    color: var(--branco);
+  }
+  .protocolo strong {
+    display: block;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+    font-stretch: var(--largura-titulo);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--pessego);
+  }
+  .protocolo .botao {
+    border-color: var(--branco);
+    color: var(--branco);
+  }
+  .protocolo .botao:hover {
+    background: var(--branco);
+    color: var(--roxo-noite);
+  }
+  .aviso-demo {
+    display: inline-block;
+    padding: var(--esp-2) var(--esp-3);
+    background: var(--pessego-claro);
+    color: var(--roxo-noite);
+    font-weight: 650;
+  }
+  .proximos {
+    margin: var(--esp-6) 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: prox;
+    display: grid;
+    gap: var(--esp-4);
+  }
+  .proximos li {
+    counter-increment: prox;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: var(--esp-3);
+  }
+  .proximos li::before {
+    content: counter(prox);
+    grid-row: span 2;
+    font-size: 2rem;
+    font-weight: 800;
+    font-stretch: var(--largura-cartaz);
+    line-height: 1;
+    color: var(--roxo);
+  }
+  .proximos span {
+    color: var(--cinza);
+  }
+</style>

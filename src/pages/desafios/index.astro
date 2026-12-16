@@ -1,6 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Formulario from '../../componentes/Formulario.astro';
+import IconesFormulario from '../../componentes/IconesFormulario.astro';
 ---
 <Base titulo="Desafios" descricao="Desafios · PROEX UFSCar">
-  <div class="envoltorio"><h1>Desafios</h1></div>
+  <IconesFormulario />
+  <div class="envoltorio">
+    <h1>Desafios</h1>
+    <section aria-labelledby="t-cadastre">
+      <h2 id="t-cadastre">Cadastre um desafio</h2>
+      <Formulario id="desafios" />
+    </section>
+  </div>
 </Base>

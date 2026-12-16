@@ -12,7 +12,8 @@
     "astro": "astro",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "astro check"
+    "check": "astro check",
+    "formularios": "node scripts/sincronizar-formularios.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
