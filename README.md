@@ -4,7 +4,7 @@ Versão de demonstração do site do **Programa Institucional de Inserção Curr
 
 > **O site oficial do PROEX está no Google Sites.** Este projeto existe para comparar: mostra como o mesmo conteúdo fica num site próprio, sem as limitações do Google Sites.
 
-No ar: https://caioishii.github.io/proex-demo/ (a primeira versão continua em https://caioishii.github.io/proex-demo/v1/)
+No ar: https://caioishii.github.io/proex-demo/
 
 ## O que tem aqui
 
@@ -34,7 +34,7 @@ Os textos de cada página ficam em `src/conteudo/`; os campos dos formulários, 
 
 ## Publicação
 
-Cada envio para a `main` publica o site no GitHub Pages pelo workflow `.github/workflows/pages.yml`. O mesmo workflow monta a primeira versão a partir da tag `v1-cartaz` e a publica em `/proex-demo/v1/`.
+Cada envio para a `main` publica o site no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
 
 ## Fotos
 
