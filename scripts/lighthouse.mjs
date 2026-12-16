@@ -56,7 +56,7 @@ try {
     console.log(`${ok ? 'ok  ' : 'FALHA'} ${p.padEnd(15)} desempenho ${notas[0]}  acessibilidade ${notas[1]}  boas práticas ${notas[2]}  SEO ${notas[3]}${ruins.length ? '  abaixo: ' + ruins.join(',') : ''}${seoFalhas.length ? '  SEO: ' + seoFalhas.join(',') : ''}`);
   }
 } finally {
-  await chrome.kill();
+  chrome.kill();
   servidor.kill();
 }
 process.exit(falhou ? 1 : 0);
