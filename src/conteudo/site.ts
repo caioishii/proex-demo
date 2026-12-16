@@ -1,4 +1,5 @@
 /** Dados que aparecem em todas as páginas. Fonte: docs/fatos.md. */
+import type { ItemNavegacao } from './tipos';
 
 export const NOME_PROGRAMA = 'Programa Institucional de Inserção Curricular de Extensão';
 export const SIGLA = 'PROEX';
@@ -7,10 +8,6 @@ export const EMAIL_PROGRAMA = 'proex.extensao2026@gmail.com';
 export const POLITICA_PRIVACIDADE_URL =
   'https://www.sin.ufscar.br/arquivos/arquivos-cgd/documentos-aprovados/politica-de-privacidade-e-protecao-de-dados-pessoais-ppdp-da-universidade-federal-de-sao-carlos.pdf';
 
-export interface ItemNavegacao {
-  rotulo: string;
-  caminho: string;
-}
 
 export const NAVEGACAO: ItemNavegacao[] = [
   { rotulo: 'Início', caminho: '/' },
