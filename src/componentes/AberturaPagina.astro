@@ -15,7 +15,7 @@ interface Props {
 }
 const { frase, continuacao, lead, semente, origem, animada = false, proporcao = 3.4 } = Astro.props;
 ---
-<section class="abertura">
+<section class:list={['abertura', { 'abertura--animada': animada }]}>
   <div class="envoltorio texto">
     <TituloAbertura frase={frase} continuacao={continuacao} />
     {lead && <p class="lead-abertura">{lead}</p>}
@@ -49,6 +49,27 @@ const { frase, continuacao, lead, semente, origem, animada = false, proporcao = 
     justify-content: center;
     gap: var(--esp-3);
     margin-top: var(--esp-2);
+  }
+  /* Único momento orquestrado: a entrada da Início (título, apoio, botões e painel em sequência) */
+  .abertura--animada .texto > :global(*),
+  .abertura--animada :global(.painel) {
+    animation: entrar 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .abertura--animada .texto > :global(*:nth-child(2)) {
+    animation-delay: 120ms;
+  }
+  .abertura--animada .texto > :global(*:nth-child(3)) {
+    animation-delay: 220ms;
+  }
+  .abertura--animada :global(.painel) {
+    animation-delay: 320ms;
+    animation-duration: 1200ms;
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
   }
   .abertura :global(.painel) {
     margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);

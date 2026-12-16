@@ -41,8 +41,7 @@ test('ids únicos com dois formulários na página', async ({ page }) => {
 
 test('botões da Início chegam na aba certa', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('tab', { name: 'Servidor' }).click();
-  await page.getByRole('tabpanel').getByRole('link').click();
+  await page.locator('[data-publico="servidor"] a.botao:not(.botao--contorno)').click();
   await expect(page.getByRole('tab', { name: 'Servidores' })).toHaveAttribute('aria-selected', 'true');
 });
 

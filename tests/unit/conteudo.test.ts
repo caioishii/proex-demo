@@ -25,12 +25,14 @@ describe('conteúdo', () => {
 
 describe('Início', async () => {
   const { pagina } = await import('../../src/conteudo/inicio');
-  it('tem os três públicos com texto e destino', () => {
+  it('tem os três públicos, cada um com frase e dois links internos', () => {
     expect(pagina.publicos.map((p) => p.id)).toEqual(['estudante', 'servidor', 'sociedade']);
     for (const p of pagina.publicos) {
-      expect(p.texto.length).toBeGreaterThan(20);
-      expect(p.destino).toMatch(/^\//);
+      expect(p.frase.length).toBeGreaterThan(20);
+      expect(p.links).toHaveLength(2);
+      for (const l of p.links) expect(l.href).toMatch(/^\//);
     }
   });
   it('Como funciona resumido tem 5 passos', () => expect(pagina.comoFunciona.passos).toHaveLength(5));
+  it('tem três cartões para conhecer mais', () => expect(pagina.conhecaMais.cartoes).toHaveLength(3));
 });

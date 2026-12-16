@@ -227,3 +227,16 @@ a:hover {
   padding: 0.3rem 0.95rem;
   font-size: 0.8125rem;
 }
+
+/* Títulos de seção do segundo visual */
+.titulo-centro,
+.titulo-esquerda {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--esp-7);
+}
+.titulo-centro {
+  max-width: 22ch;
+  margin-inline: auto;
+  text-align: center;
+}

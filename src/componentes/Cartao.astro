@@ -1,0 +1,61 @@
+---
+/** Cartão de link: uma onda pequena (ou foto futura), título e uma linha. O cartão inteiro é o link. */
+import { url } from '../lib/url';
+import Onda from './Onda.astro';
+
+interface Props {
+  titulo: string;
+  linha: string;
+  href: string;
+  onda: { semente: number; origem: [number, number]; tema?: 'claro' | 'escuro' };
+  imagem?: { src: string; alt: string };
+}
+const { titulo, linha, href, onda, imagem } = Astro.props;
+const destino = /^https?:/.test(href) ? href : url(href);
+---
+<a class="cartao" href={destino}>
+  {
+    imagem ? (
+      <img class="visual" src={imagem.src} alt="" loading="lazy" />
+    ) : (
+      <Onda class="visual" semente={onda.semente} origem={onda.origem} proporcao={1.6} tema={onda.tema ?? 'escuro'} tamanho="pequena" />
+    )
+  }
+  <span class="titulo">{titulo}</span>
+  <span class="linha">{linha}</span>
+</a>
+
+<style>
+  .cartao {
+    display: grid;
+    gap: var(--esp-2);
+    align-content: start;
+    color: var(--preto);
+    text-decoration: none;
+  }
+  .cartao :global(.visual) {
+    aspect-ratio: 1.6;
+    width: 100%;
+    margin-bottom: var(--esp-3);
+    border-radius: var(--raio-cartao);
+    object-fit: cover;
+  }
+  .titulo {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .linha {
+    color: var(--cinza);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .cartao:hover .titulo {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .cartao:focus-visible {
+    border-radius: var(--raio-cartao);
+  }
+</style>

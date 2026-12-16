@@ -1,30 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
-import SeletorPublico from '../componentes/SeletorPublico.astro';
+import AberturaPagina from '../componentes/AberturaPagina.astro';
+import Bloco from '../componentes/Bloco.astro';
+import Cartao from '../componentes/Cartao.astro';
 import Texto from '../componentes/Texto.astro';
 import { pagina } from '../conteudo/inicio';
 import { url } from '../lib/url';
+
+const [estudantes, servidores, sociedade] = pagina.publicos;
+const ondas: Record<string, { semente: number; origem: [number, number] }> = {
+  estudante: { semente: 101, origem: [0.5, 1.3] },
+  servidor: { semente: 23, origem: [0.95, 1.2] },
+  sociedade: { semente: 59, origem: [0.05, 1.25] },
+};
+const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' | 'escuro' }[] = [
+  { semente: 11, origem: [0.06, 1.15], tema: 'escuro' },
+  { semente: 31, origem: [0.95, -0.2], tema: 'claro' },
+  { semente: 43, origem: [0.1, -0.15], tema: 'escuro' },
+];
 ---
-<Base titulo={pagina.titulo} descricao={pagina.descricao} escuro>
-  <section class="topo" aria-labelledby="titulo-inicio">
-    <div class="envoltorio">
-      <h1 id="titulo-inicio" class="cartaz">
-        {pagina.titulo1.map((linha, i) => (
-          <span class="linha" style={`--i:${i}`}><span>{linha}</span></span>
-        ))}
-      </h1>
-      <div class="topo-grade">
-        <p class="lead topo-lead">{pagina.lead}</p>
-        <SeletorPublico pergunta={pagina.perguntaPublico} publicos={pagina.publicos} />
-      </div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <AberturaPagina
+    frase={pagina.abertura.frase}
+    continuacao={pagina.abertura.continuacao}
+    lead={pagina.abertura.lead}
+    semente={7}
+    origem={[0.5, 1.3]}
+    proporcao={2.6}
+    animada
+  >
+    <div class="acoes-abertura">
+      <a class="botao" href={url('/participe/')}>Quero participar</a>
+      <a class="botao botao--contorno" href={url('/desafios/')}>Cadastrar um desafio</a>
+    </div>
+  </AberturaPagina>
+
+  <section class="publicos" aria-labelledby="t-publicos">
+    <h2 id="t-publicos" class="visualmente-oculto">Para quem é o PROEX</h2>
+    <div class="envoltorio grade-blocos">
+      <Bloco id={estudantes.id} tema="claro" largo titulo={estudantes.titulo} frase={estudantes.frase} links={estudantes.links} onda={ondas.estudante} />
+      <Bloco id={servidores.id} tema="escuro" titulo={servidores.titulo} frase={servidores.frase} links={servidores.links} onda={ondas.servidor} />
+      <Bloco id={sociedade.id} tema="claro" titulo={sociedade.titulo} frase={sociedade.frase} links={sociedade.links} onda={ondas.sociedade} />
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="titulo-tripe">
+  <section class="secao" aria-labelledby="t-como">
     <div class="envoltorio">
-      <h2 id="titulo-tripe" class="titulo-secao">Ensino, pesquisa e extensão no mesmo projeto</h2>
+      <h2 id="t-como" class="titulo-centro">{pagina.comoFunciona.titulo}</h2>
+      <p class="nota-centro"><Texto texto={pagina.comoFunciona.nota} /></p>
+      <ol class="passos-resumo">
+        {pagina.comoFunciona.passos.map((p) => <li><p>{p}</p></li>)}
+      </ol>
+      <p class="centro">
+        <a class="botao botao--contorno" href={url('/o-programa/#como-funciona')}>{pagina.comoFunciona.link}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="secao tripe-secao" aria-labelledby="t-tripe">
+    <div class="envoltorio">
+      <h2 id="t-tripe" class="titulo-centro">{pagina.tripe.titulo}</h2>
       <ul class="tripe">
-        {pagina.tripe.map((t) => (
+        {pagina.tripe.itens.map((t) => (
           <li>
             <h3>{t.titulo}</h3>
             <p class="tripe-frase">{t.frase}</p>
@@ -35,70 +72,102 @@ import { url } from '../lib/url';
     </div>
   </section>
 
-  <section class="secao secao--nevoa" aria-labelledby="titulo-como">
+  <section class="secao conheca" aria-labelledby="t-conheca">
     <div class="envoltorio">
-      <h2 id="titulo-como" class="titulo-secao">{pagina.comoFunciona.titulo}</h2>
-      <p class="nota"><Texto texto={pagina.comoFunciona.nota} /></p>
-      <ol class="passos-resumo">
-        {pagina.comoFunciona.passos.map((p) => <li><p>{p}</p></li>)}
-      </ol>
-      <a class="botao botao--contorno" href={url('/o-programa/#como-funciona')}>{pagina.comoFunciona.link}</a>
+      <h2 id="t-conheca" class="titulo-esquerda">{pagina.conhecaMais.titulo}</h2>
+      <ul class="cartoes">
+        {pagina.conhecaMais.cartoes.map((c, i) => (
+          <li><Cartao titulo={c.rotulo} linha={c.linha} href={c.href} onda={ondasCartoes[i]} /></li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="duvidas" aria-label="Dúvidas">
-    <div class="envoltorio duvidas-linha">
-      <p>{pagina.duvidas.texto}</p>
-      <a href={url('/contato/')}>{pagina.duvidas.link}</a>
-    </div>
+    <p class="envoltorio">
+      {pagina.duvidas.texto} <a href={url('/contato/')}>{pagina.duvidas.link}</a>
+    </p>
   </section>
 </Base>
 
 <style>
-  .topo {
-    background: var(--roxo-noite);
-    color: var(--branco);
-    padding-block: var(--esp-7) var(--esp-9);
-    overflow: hidden;
+  .publicos {
+    padding-top: var(--esp-3);
   }
-  .cartaz {
-    font-size: var(--fs-cartaz);
-    font-stretch: var(--largura-cartaz);
-    font-weight: 800;
-    line-height: 0.86;
-    letter-spacing: -0.015em;
-    margin-bottom: var(--esp-8);
-  }
-  .linha {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.04em;
-  }
-  .linha > span {
-    display: block;
-    animation: subir 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
-    animation-delay: calc(var(--i) * 110ms + 80ms);
-  }
-  @keyframes subir {
-    from {
-      transform: translateY(105%);
-    }
-  }
-  .topo-grade {
+  .grade-blocos {
     display: grid;
-    gap: var(--esp-7);
-    align-items: start;
+    gap: var(--esp-3);
   }
-  .topo-lead {
-    color: var(--lavanda);
-    max-width: 34ch;
-  }
-  @media (min-width: 60rem) {
-    .topo-grade {
-      grid-template-columns: 5fr 7fr;
+  @media (min-width: 48rem) {
+    .grade-blocos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .grade-blocos > :global(.bloco--largo) {
+      grid-column: 1 / -1;
     }
   }
 
+  .nota-centro {
+    margin: calc(var(--esp-5) * -1) auto var(--esp-7);
+    text-align: center;
+    font-size: 1rem;
+  }
+  .passos-resumo {
+    display: grid;
+    gap: var(--esp-6) var(--esp-5);
+    margin: 0 0 var(--esp-7);
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+  @media (min-width: 48rem) {
+    .passos-resumo {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .passos-resumo li {
+    counter-increment: passo;
+    display: grid;
+    gap: var(--esp-3);
+    align-content: start;
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--nevoa);
+  }
+  .passos-resumo li::before {
+    content: counter(passo);
+    font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--roxo);
+  }
+  .passos-resumo p {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  /* Os passos aparecem um a um ao rolar, só onde há animação ligada à rolagem.
+     Sem suporte (ou com movimento reduzido) eles ficam parados e visíveis. */
+  @supports (animation-timeline: view()) {
+    .passos-resumo li {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  .centro {
+    max-width: none;
+    text-align: center;
+  }
+
+  .tripe-secao {
+    background: var(--nevoa-clara);
+  }
   .tripe {
     display: grid;
     gap: var(--esp-6);
@@ -109,78 +178,49 @@ import { url } from '../lib/url';
   @media (min-width: 48rem) {
     .tripe {
       grid-template-columns: repeat(3, 1fr);
+      gap: var(--esp-7);
     }
   }
-  .tripe li {
-    padding-top: var(--esp-4);
-    border-top: 1px solid var(--nevoa);
-  }
   .tripe h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
     color: var(--roxo);
-    margin-bottom: var(--esp-3);
+    margin-bottom: var(--esp-2);
   }
   .tripe-frase {
-    font-size: var(--fs-lead);
-    font-weight: 650;
-    line-height: 1.25;
-    margin-bottom: var(--esp-2);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: var(--esp-3);
   }
   .tripe-texto {
     color: var(--cinza);
   }
 
-  .nota {
-    margin: calc(var(--esp-6) * -0.5) 0 var(--esp-6);
-    font-size: 1rem;
-  }
-  .passos-resumo {
+  .cartoes {
     display: grid;
-    gap: var(--esp-5);
-    margin: 0 0 var(--esp-7);
+    gap: var(--esp-6) var(--esp-5);
+    margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: passo;
   }
-  @media (min-width: 60rem) {
-    .passos-resumo {
-      grid-template-columns: repeat(5, 1fr);
+  @media (min-width: 48rem) {
+    .cartoes {
+      grid-template-columns: repeat(3, 1fr);
     }
-  }
-  .passos-resumo li {
-    counter-increment: passo;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--esp-4);
-    align-items: start;
-    align-content: start;
-  }
-  @media (min-width: 60rem) {
-    .passos-resumo li {
-      grid-template-columns: 1fr;
-    }
-  }
-  .passos-resumo li::before {
-    content: counter(passo);
-    font-size: var(--fs-h1);
-    font-weight: 800;
-    font-stretch: var(--largura-cartaz);
-    line-height: 0.8;
-    color: var(--roxo);
-    min-width: 1ch;
   }
 
   .duvidas {
-    border-top: 1px solid var(--nevoa);
-    padding-block: var(--esp-6);
-  }
-  .duvidas-linha {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-2) var(--esp-4);
-    align-items: baseline;
+    padding-block: 0 var(--esp-4);
+    text-align: center;
     font-size: var(--fs-lead);
   }
+  .duvidas p {
+    max-width: none;
+  }
   .duvidas a {
-    font-weight: 650;
+    color: var(--roxo);
   }
 </style>
