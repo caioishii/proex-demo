@@ -44,7 +44,9 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
       if (opcoes.focar) abas[i].focus();
       if (opcoes.endereco) history.replaceState(null, '', `#${ids[i]}`);
     };
-    const doEndereco = () => {
+    // inicial: true na carga da página (hash desconhecido abre a primeira aba);
+    // em hashchange, só troca se o hash for de uma aba (ex.: #conteudo do link de pular não mexe).
+    const doEndereco = (inicial = false) => {
       let hash = '';
       try {
         hash = decodeURIComponent(location.hash.slice(1));
@@ -52,7 +54,7 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
         hash = '';
       }
       const i = ids.indexOf(hash);
-      escolher(i >= 0 ? i : 0);
+      if (i >= 0 || inicial) escolher(i >= 0 ? i : 0);
       return i >= 0;
     };
     abas.forEach((aba, i) => {
@@ -71,9 +73,9 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
         }
       });
     });
-    addEventListener('hashchange', doEndereco);
+    addEventListener('hashchange', () => doEndereco());
     raiz.classList.add('ativo');
-    if (doEndereco()) raiz.scrollIntoView({ block: 'start' });
+    if (doEndereco(true)) raiz.scrollIntoView({ block: 'start' });
   }
 </script>
 

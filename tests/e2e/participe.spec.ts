@@ -54,3 +54,11 @@ test.describe('sem JavaScript', () => {
     await expect(page.getByRole('heading', { name: 'Servidores', exact: true })).toBeVisible();
   });
 });
+
+test('pular para o conteúdo não muda a aba escolhida', async ({ page }) => {
+  await page.goto('participe/');
+  await page.getByRole('tab', { name: 'Servidores' }).click();
+  await page.keyboard.press('Shift+Tab');
+  await page.goto(page.url().replace(/#.*$/, '') + '#conteudo');
+  await expect(page.getByRole('tab', { name: 'Servidores' })).toHaveAttribute('aria-selected', 'true');
+});
