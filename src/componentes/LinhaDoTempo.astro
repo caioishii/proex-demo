@@ -1,0 +1,65 @@
+---
+import type { Etapa } from '../conteudo/tipos';
+import Texto from './Texto.astro';
+
+interface Props {
+  etapas: Etapa[];
+}
+const { etapas } = Astro.props;
+---
+<ol class="linha-do-tempo">
+  {
+    etapas.map((e) => (
+      <li>
+        <h3>{e.titulo}</h3>
+        <p>
+          <Texto texto={e.texto} />
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .linha-do-tempo {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: etapa;
+  }
+  li {
+    counter-increment: etapa;
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: var(--esp-4);
+    padding-bottom: var(--esp-6);
+  }
+  /* Número grande e uma régua vertical ligando as etapas */
+  li::before {
+    content: counter(etapa, decimal-leading-zero);
+    grid-row: span 2;
+    font-size: 2.75rem;
+    font-weight: 800;
+    font-stretch: var(--largura-cartaz);
+    line-height: 1;
+    color: var(--roxo);
+    background: var(--branco);
+    position: relative;
+    z-index: 1;
+    padding-bottom: var(--esp-2);
+  }
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 3.25rem;
+    bottom: 0.25rem;
+    width: 2px;
+    background: var(--nevoa);
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    margin: 0.35rem 0 var(--esp-2);
+  }
+</style>

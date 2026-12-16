@@ -1,6 +1,189 @@
 ---
 import Base from '../../layouts/Base.astro';
+import IndiceLateral from '../../componentes/IndiceLateral.astro';
+import LinhaDoTempo from '../../componentes/LinhaDoTempo.astro';
+import Texto from '../../componentes/Texto.astro';
+import TopoPagina from '../../componentes/TopoPagina.astro';
+import { pagina } from '../../conteudo/o-programa';
+
+const secoes = [
+  { id: 'o-que-e', titulo: pagina.oQueE.titulo },
+  { id: 'curriculo', titulo: pagina.curriculo.titulo },
+  { id: 'ensino-pesquisa-extensao', titulo: pagina.tripe.titulo },
+  { id: 'como-funciona', titulo: pagina.comoFunciona.titulo },
+  { id: 'documentos', titulo: pagina.documentos.titulo },
+];
 ---
-<Base titulo="O Programa" descricao="O Programa · PROEX UFSCar">
-  <div class="envoltorio"><h1>O Programa</h1></div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+
+  <div class="envoltorio leitura">
+    <aside class="lateral">
+      <IndiceLateral secoes={secoes} />
+    </aside>
+
+    <article class="artigo">
+      <section id="o-que-e" aria-labelledby="t-o-que-e">
+        <h2 id="t-o-que-e">{pagina.oQueE.titulo}</h2>
+        {pagina.oQueE.paragrafos.map((p) => <p>{p}</p>)}
+      </section>
+
+      <section id="curriculo" aria-labelledby="t-curriculo">
+        <h2 id="t-curriculo">{pagina.curriculo.titulo}</h2>
+        <figure class="destaque">
+          <blockquote><p>{pagina.curriculo.destaque}</p></blockquote>
+          <figcaption>{pagina.curriculo.destaqueFonte}</figcaption>
+        </figure>
+        {pagina.curriculo.paragrafos.map((p) => <p><Texto texto={p} /></p>)}
+      </section>
+
+      <section id="ensino-pesquisa-extensao" aria-labelledby="t-tripe">
+        <h2 id="t-tripe">{pagina.tripe.titulo}</h2>
+        <dl class="tripe">
+          {pagina.tripe.itens.map((i) => (
+            <div>
+              <dt>{i.titulo}</dt>
+              <dd>{i.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="como-funciona" aria-labelledby="t-como">
+        <h2 id="t-como">{pagina.comoFunciona.titulo}</h2>
+        <p class="nota"><Texto texto={pagina.comoFunciona.nota} /></p>
+        <LinhaDoTempo etapas={pagina.comoFunciona.etapas} />
+      </section>
+
+      <section id="documentos" aria-labelledby="t-documentos">
+        <h2 id="t-documentos">{pagina.documentos.titulo}</h2>
+        <ul class="documentos">
+          {pagina.documentos.links.map((l) => (
+            <li>
+              <a href={l.href}>{l.rotulo}<span class="formato"> (PDF)</span></a>
+              {l.descricao && <p>{l.descricao}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </div>
 </Base>
+
+<style>
+  .leitura {
+    display: grid;
+    gap: var(--esp-6);
+    padding-block: var(--esp-7) var(--esp-9);
+  }
+  @media (min-width: 60rem) {
+    .leitura {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--esp-8);
+    }
+    .lateral {
+      position: sticky;
+      top: var(--esp-6);
+      align-self: start;
+    }
+  }
+  .artigo {
+    max-width: var(--medida);
+  }
+  .artigo section + section {
+    margin-top: var(--esp-8);
+  }
+  .artigo h2 {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    margin-bottom: var(--esp-5);
+    scroll-margin-top: var(--esp-6);
+  }
+  .artigo section {
+    scroll-margin-top: var(--esp-6);
+  }
+  .artigo p + p {
+    margin-top: var(--esp-4);
+  }
+
+  .destaque {
+    margin: 0 0 var(--esp-6);
+    padding: var(--esp-6);
+    background: var(--roxo-noite);
+    color: var(--branco);
+  }
+  .destaque blockquote {
+    margin: 0;
+  }
+  .destaque blockquote p {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-weight: 760;
+    font-stretch: var(--largura-titulo);
+    line-height: 1.08;
+    max-width: 24ch;
+  }
+  .destaque figcaption {
+    margin-top: var(--esp-4);
+    color: var(--pessego);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .tripe {
+    margin: 0;
+    display: grid;
+    gap: var(--esp-4);
+  }
+  .tripe div {
+    display: grid;
+    gap: var(--esp-1);
+    padding-block: var(--esp-4);
+    border-top: 1px solid var(--nevoa);
+  }
+  @media (min-width: 40rem) {
+    .tripe div {
+      grid-template-columns: 9rem 1fr;
+      gap: var(--esp-5);
+    }
+  }
+  .tripe dt {
+    font-size: var(--fs-h3);
+    font-weight: 760;
+    font-stretch: var(--largura-titulo);
+    color: var(--roxo);
+    line-height: 1.2;
+  }
+  .tripe dd {
+    margin: 0;
+  }
+
+  .nota {
+    margin-bottom: var(--esp-6);
+    font-size: 1rem;
+  }
+
+  .documentos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--esp-5);
+  }
+  .documentos li {
+    padding-left: var(--esp-5);
+    border-left: var(--traco) solid var(--roxo);
+  }
+  .documentos a {
+    font-size: var(--fs-lead);
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .formato {
+    font-weight: 400;
+    color: var(--cinza);
+    font-size: 0.8em;
+  }
+  .documentos p {
+    margin-top: var(--esp-1);
+    color: var(--cinza);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+interface Props {
+  secoes: { id: string; titulo: string }[];
+}
+const { secoes } = Astro.props;
+---
+<nav class="indice" aria-label="Nesta página" data-indice>
+  <p class="indice-titulo" aria-hidden="true">Nesta página</p>
+  <ol>
+    {secoes.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+  </ol>
+</nav>
+
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-indice]')) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const alvos = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    const marcar = (id: string) =>
+      links.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+
+    // A seção atual é a última cujo topo já passou de 30% da altura da janela.
+    const atualizar = () => {
+      const limite = innerHeight * 0.3;
+      let atual = alvos[0]?.id ?? '';
+      for (const el of alvos) if (el && el.getBoundingClientRect().top <= limite) atual = el.id;
+      // No fim da página, a última seção é a atual mesmo que seja curta.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) atual = alvos.at(-1)?.id ?? atual;
+      marcar(atual);
+    };
+    let pendente = false;
+    addEventListener(
+      'scroll',
+      () => {
+        if (pendente) return;
+        pendente = true;
+        requestAnimationFrame(() => {
+          pendente = false;
+          atualizar();
+        });
+      },
+      { passive: true },
+    );
+    addEventListener('hashchange', () => marcar(location.hash.slice(1)));
+    if (location.hash && links.some((a) => a.hash === location.hash)) marcar(location.hash.slice(1));
+    else atualizar();
+  }
+</script>
+
+<style>
+  .indice {
+    font-size: 1rem;
+  }
+  .indice-titulo {
+    font-weight: 700;
+    margin-bottom: var(--esp-3);
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--esp-1);
+  }
+  a {
+    display: block;
+    padding: var(--esp-1) 0 var(--esp-1) var(--esp-4);
+    border-left: 3px solid var(--nevoa);
+    color: var(--cinza);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--preto);
+    border-left-color: var(--cinza);
+  }
+  a[aria-current='true'] {
+    color: var(--roxo);
+    font-weight: 650;
+    border-left-color: var(--roxo);
+  }
+  @media (max-width: 59.99rem) {
+    .indice {
+      padding: var(--esp-4) var(--esp-5);
+      background: var(--nevoa-clara);
+    }
+  }
+</style>

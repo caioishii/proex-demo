@@ -1,0 +1,33 @@
+---
+interface Props {
+  titulo: string;
+  lead?: string;
+}
+const { titulo, lead } = Astro.props;
+---
+<div class="topo-pagina">
+  <div class="envoltorio">
+    <h1>{titulo}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .topo-pagina {
+    padding-block: var(--esp-8) var(--esp-7);
+    border-bottom: var(--traco) solid var(--preto);
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    font-stretch: var(--largura-cartaz);
+    font-weight: 800;
+    line-height: 0.9;
+    max-width: 14ch;
+  }
+  .lead {
+    margin-top: var(--esp-5);
+    max-width: 44ch;
+    color: var(--cinza);
+  }
+</style>
