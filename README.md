@@ -15,7 +15,7 @@ No ar: https://caioishii.github.io/proex-demo/
 
 ## Tecnologia
 
-[Astro](https://astro.build) estático, TypeScript e CSS próprio, com a fonte Archivo. Testes com Vitest (unitários), Playwright e axe (navegador e acessibilidade) e Lighthouse.
+[Astro](https://astro.build) estático, TypeScript e CSS próprio, com as fontes Instrument Sans e Newsreader. Testes com Vitest (unitários), Playwright e axe (navegador e acessibilidade) e Lighthouse.
 
 ## Como rodar
 

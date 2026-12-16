@@ -1,8 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-test('a fonte do título é pré-carregada (evita salto de layout)', async ({ page }) => {
+test('as duas fontes são pré-carregadas (evita salto de layout)', async ({ page }) => {
   await page.goto('./');
-  const href = await page.locator('link[rel="preload"][as="font"]').getAttribute('href');
-  expect(href).toMatch(/archivo-latin-wdth-normal.*\.woff2$/);
-  expect((await page.request.get(href!)).status()).toBe(200);
+  const hrefs = await page.locator('link[rel="preload"][as="font"]').evaluateAll((ls) => ls.map((l) => l.getAttribute('href')!));
+  expect(hrefs.some((h) => /instrument-sans.*\.woff2$/.test(h))).toBe(true);
+  expect(hrefs.some((h) => /newsreader.*\.woff2$/.test(h))).toBe(true);
+  for (const h of hrefs) expect((await page.request.get(h)).status()).toBe(200);
+});
+
+test('corpo em Instrument Sans', async ({ page }) => {
+  await page.goto('./');
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Instrument Sans');
 });

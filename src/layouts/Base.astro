@@ -4,7 +4,8 @@ import Cabecalho from '../componentes/Cabecalho.astro';
 import FaixaDemo from '../componentes/FaixaDemo.astro';
 import Rodape from '../componentes/Rodape.astro';
 import { url } from '../lib/url';
-import fonteArchivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import fonteSans from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import fonteSerifa from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 
 interface Props {
   titulo: string;
@@ -18,7 +19,8 @@ const tituloCompleto = titulo === 'Início' ? 'PROEX · UFSCar' : `${titulo} · 
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <link rel="preload" href={fonteArchivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteSerifa} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={descricao} />

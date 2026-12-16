@@ -16,10 +16,12 @@
   --pessego-claro: #fee3c6; /* fundo da etiqueta "a confirmar" (texto roxo-noite) */
   --roxo-escuro: #45088a; /* hover de botão roxo */
 
-  /* Tipografia: uma família, Archivo, com eixo de largura */
-  --fonte: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  --largura-titulo: 68%;
-  --largura-cartaz: 62%;
+  /* Tipografia: Instrument Sans (corpo e títulos) e Newsreader (continuação do título de abertura) */
+  --fonte: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --fonte-serifa: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  /* Transição: os componentes antigos ainda usam font-stretch; 100% = largura normal */
+  --largura-titulo: 100%;
+  --largura-cartaz: 100%;
 
   --fs-peq: 0.875rem;
   --fs-corpo: 1.125rem;
@@ -44,5 +46,9 @@
   --largura-max: 77.5rem;
   --margem: clamp(1.25rem, 0.6rem + 3vw, 3rem);
   --raio: 4px;
+  --raio-bloco: 28px;
+  --raio-cartao: 20px;
+  --raio-campo: 12px;
+  --raio-pilula: 999px;
   --traco: 4px; /* régua grossa de sinalização */
 }
