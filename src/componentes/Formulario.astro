@@ -472,6 +472,7 @@ const totalEtapas = def.etapas.length + 1;
   }
   .resumo :global(dl > div) {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--esp-4);
   }
   @media (min-width: 40rem) {
@@ -485,6 +486,7 @@ const totalEtapas = def.etapas.length + 1;
   .resumo :global(dd) {
     margin: 0;
     white-space: pre-line;
+    overflow-wrap: anywhere;
   }
   .resumo :global(dd.vazio) {
     color: var(--cinza);
