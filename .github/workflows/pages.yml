@@ -1,5 +1,8 @@
 name: Publicar no GitHub Pages
 
+# Publica duas versões num site só:
+#   /proex-demo/     a versão atual (ramo main)
+#   /proex-demo/v1/  a primeira versão, congelada na tag v1-cartaz
 on:
   push:
     branches: [main]
@@ -19,9 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+        with:
+          fetch-depth: 0 # traz a tag v1-cartaz
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - name: Versão atual
+        run: |
+          npm ci
+          npm run build
+      - name: Primeira versão (tag v1-cartaz) em /v1/
+        run: |
+          git worktree add ../v1 v1-cartaz
+          cd ../v1
+          npm ci
+          npx astro build --base /proex-demo/v1 --outDir "$GITHUB_WORKSPACE/dist/v1"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
