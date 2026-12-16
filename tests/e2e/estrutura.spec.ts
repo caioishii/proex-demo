@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /** Páginas já no segundo visual (cresce a cada tarefa até cobrir as 6). */
-const CONVERTIDAS = ['o-programa/'];
+const CONVERTIDAS = ['', 'o-programa/', 'coordenacao/'];
 
 for (const caminho of CONVERTIDAS) {
   test(`um só h1 com título de abertura: ${caminho}`, async ({ page }) => {

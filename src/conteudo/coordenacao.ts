@@ -12,6 +12,8 @@ export interface PessoaCoordenacao {
 
 export const pagina: Pagina & {
   lead: string;
+  abertura: { frase: string; continuacao: string };
+  atribuicoesTitulo: string;
   atribuicoes: string;
   equipeTitulo: string;
   pessoas: PessoaCoordenacao[];
@@ -20,6 +22,11 @@ export const pagina: Pagina & {
   titulo: 'Coordenação',
   descricao: 'Quem coordena o PROEX na UFSCar e como falar com a coordenação.',
   lead: 'A equipe que acompanha os desafios, as inscrições e os projetos do PROEX.',
+  abertura: {
+    frase: 'A equipe do PROEX.',
+    continuacao: 'Quem acompanha os desafios, as inscrições e os projetos.',
+  },
+  atribuicoesTitulo: 'Atribuições',
   atribuicoes:
     'A coordenação do PROEX é responsável por [PREENCHER: atribuições da coordenação, por exemplo avaliar os desafios cadastrados, acompanhar as inscrições e apoiar estudantes e servidores durante os projetos].',
 

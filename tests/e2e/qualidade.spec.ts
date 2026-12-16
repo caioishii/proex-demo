@@ -7,6 +7,16 @@ const semRolagemLateral = () => document.documentElement.scrollWidth <= innerWid
 for (const { caminho } of NAVEGACAO) {
   test(`axe sem violações: ${caminho}`, async ({ page }) => {
     await page.goto('.' + caminho);
+    // O axe mede contraste com a opacidade do momento: espera a entrada da Início terminar
+    // (só animações por tempo e finitas; a deriva da onda é infinita e as dos passos seguem a rolagem).
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished),
+      ),
+    );
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });

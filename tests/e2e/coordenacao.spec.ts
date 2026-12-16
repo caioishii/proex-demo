@@ -12,3 +12,12 @@ test('pessoa sem foto mostra marcador escondido do leitor de tela', async ({ pag
   await expect(retrato).toHaveAttribute('aria-hidden', 'true');
   await expect(retrato).toHaveText('?');
 });
+
+test('barra da página leva a atribuições, equipe e atendimento', async ({ page }) => {
+  await page.goto('coordenacao/');
+  const barra = page.locator('nav[aria-label="Nesta página"]');
+  for (const [nome, id] of [['Atribuições', 'atribuicoes'], ['Equipe', 'equipe'], ['Atendimento', 'atendimento']]) {
+    await expect(barra.getByRole('link', { name: nome, exact: true })).toHaveAttribute('href', `#${id}`);
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+});

@@ -1,23 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AberturaPagina from '../../componentes/AberturaPagina.astro';
+import BarraPagina from '../../componentes/BarraPagina.astro';
 import Pessoa from '../../componentes/Pessoa.astro';
 import Texto from '../../componentes/Texto.astro';
-import TopoPagina from '../../componentes/TopoPagina.astro';
 import { pagina } from '../../conteudo/coordenacao';
+
+const secoes = [
+  { id: 'atribuicoes', rotulo: pagina.atribuicoesTitulo },
+  { id: 'equipe', rotulo: pagina.equipeTitulo },
+  { id: 'atendimento', rotulo: 'Atendimento' },
+];
 ---
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
-  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+  <BarraPagina titulo={pagina.titulo} secoes={secoes} />
+  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} semente={31} origem={[0.95, -0.2]} />
 
   <div class="envoltorio corpo">
-    <section class="equipe" aria-labelledby="t-equipe">
+    <section id="atribuicoes" class="leitura" aria-labelledby="t-atribuicoes">
+      <h2 id="t-atribuicoes">{pagina.atribuicoesTitulo}</h2>
       <p class="atribuicoes"><Texto texto={pagina.atribuicoes} /></p>
-      <h2 id="t-equipe" class="visualmente-oculto">{pagina.equipeTitulo}</h2>
+    </section>
+
+    <section id="equipe" aria-labelledby="t-equipe">
+      <h2 id="t-equipe" class="titulo-esquerda">{pagina.equipeTitulo}</h2>
       <ul class="pessoas">
         {pagina.pessoas.map((p) => <Pessoa {...p} />)}
       </ul>
     </section>
 
-    <section class="atendimento" aria-labelledby="t-atendimento">
+    <section id="atendimento" class="atendimento" aria-labelledby="t-atendimento">
       <h2 id="t-atendimento">{pagina.atendimento.titulo}</h2>
       <dl>
         {pagina.atendimento.itens.map((i) => (
@@ -34,49 +46,66 @@ import { pagina } from '../../conteudo/coordenacao';
 <style>
   .corpo {
     display: grid;
-    gap: var(--esp-8);
-    padding-block: var(--esp-7) var(--esp-9);
+    gap: var(--esp-9);
+    padding-top: var(--esp-8);
   }
-  @media (min-width: 60rem) {
-    .corpo {
-      grid-template-columns: minmax(0, 1fr) 22rem;
-      align-items: start;
-    }
-    .atendimento {
-      position: sticky;
-      top: var(--esp-6);
-    }
+  .leitura {
+    width: 100%;
+    max-width: 42.5rem;
+    margin-inline: auto;
+  }
+  .leitura h2 {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    margin-bottom: var(--esp-5);
   }
   .atribuicoes {
     font-size: var(--fs-lead);
-    line-height: 1.45;
-    margin-bottom: var(--esp-6);
+    line-height: 1.5;
   }
   .pessoas {
+    display: grid;
+    gap: var(--esp-7) var(--esp-5);
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--nevoa);
+  }
+  @media (min-width: 40rem) {
+    .pessoas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .pessoas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   .atendimento {
-    padding: var(--esp-6);
+    padding: clamp(2rem, 1rem + 4vw, 4rem);
+    border-radius: var(--raio-bloco);
     background: var(--roxo-noite);
     color: var(--branco);
   }
   .atendimento h2 {
-    font-size: var(--fs-h3);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-    margin-bottom: var(--esp-5);
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--esp-6);
   }
   dl {
     margin: 0;
     display: grid;
-    gap: var(--esp-4);
+    gap: var(--esp-5);
+  }
+  @media (min-width: 48rem) {
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--esp-6);
+    }
   }
   dt {
     color: var(--pessego);
-    font-weight: 650;
+    font-weight: 600;
     font-size: 1rem;
+    margin-bottom: var(--esp-1);
   }
   dd {
     margin: 0;

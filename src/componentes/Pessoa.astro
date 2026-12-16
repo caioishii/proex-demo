@@ -26,11 +26,8 @@ const { nome, funcao, setor, email, foto } = Astro.props;
 <style>
   .pessoa {
     display: grid;
-    grid-template-columns: clamp(6rem, 22vw, 10rem) 1fr;
-    gap: var(--esp-5);
-    align-items: start;
-    padding-block: var(--esp-6);
-    border-top: 1px solid var(--nevoa);
+    gap: var(--esp-4);
+    align-content: start;
   }
   .retrato {
     aspect-ratio: 1;
@@ -38,37 +35,51 @@ const { nome, funcao, setor, email, foto } = Astro.props;
     object-fit: cover;
     display: grid;
     place-items: center;
-    background: var(--roxo);
-    color: var(--branco);
-    font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-    font-weight: 800;
-    font-stretch: var(--largura-cartaz);
+    border-radius: var(--raio-cartao);
+    background: var(--nevoa-clara);
+    color: var(--roxo);
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
     line-height: 1;
   }
   h3 {
-    font-size: var(--fs-h3);
-    margin-bottom: var(--esp-2);
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--esp-1);
   }
   .funcao {
-    font-weight: 600;
     color: var(--roxo);
-    margin-bottom: var(--esp-4);
+    font-weight: 600;
+    margin-bottom: var(--esp-3);
   }
   dl {
     margin: 0;
     display: grid;
-    gap: var(--esp-2);
-    font-size: 1rem;
+    gap: var(--esp-1);
+    font-size: 0.9375rem;
   }
   dl div {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: var(--esp-3);
+    grid-template-columns: 4rem 1fr;
+    gap: var(--esp-2);
   }
   dt {
     color: var(--cinza);
   }
   dd {
     margin: 0;
+    overflow-wrap: anywhere;
+  }
+  /* Celular: retrato pequeno ao lado dos dados */
+  @media (max-width: 39.99rem) {
+    .pessoa {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .retrato {
+      font-size: 2rem;
+      border-radius: var(--raio-campo);
+    }
   }
 </style>

@@ -35,3 +35,10 @@ test('pendências da página aparecem marcadas', async ({ page }) => {
   await page.goto('o-programa/');
   expect(await page.locator('main .a-confirmar').count()).toBeGreaterThanOrEqual(6);
 });
+
+test('documentos aparecem como cartões de link', async ({ page }) => {
+  await page.goto('o-programa/');
+  const docs = page.locator('#documentos a.doc');
+  await expect(docs).toHaveCount(2);
+  for (const d of await docs.all()) await expect(d).toHaveAttribute('href', /\.pdf$/);
+});
