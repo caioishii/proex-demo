@@ -1,6 +1,181 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Texto from '../../componentes/Texto.astro';
+import TopoPagina from '../../componentes/TopoPagina.astro';
+import { pagina } from '../../conteudo/contato';
+import { url } from '../../lib/url';
+
+const { perguntas, contato } = pagina;
+const href = (h: string) => (h.startsWith('/') ? url(h) : h);
 ---
-<Base titulo="Contato e dúvidas" descricao="Contato e dúvidas · PROEX UFSCar">
-  <div class="envoltorio"><h1>Contato e dúvidas</h1></div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+
+  <div class="envoltorio grade">
+    <section aria-labelledby="t-perguntas">
+      <h2 id="t-perguntas" class="titulo-secao">Perguntas frequentes</h2>
+      <div class="perguntas">
+        {
+          perguntas.map((p) => (
+            <details>
+              <summary>
+                <span class="pergunta">{p.pergunta}</span>
+                <span class="sinal" aria-hidden="true" />
+              </summary>
+              <div class="resposta">
+                {p.resposta.map((r) => <p><Texto texto={r} /></p>)}
+                {p.link && (
+                  <p>
+                    <a href={href(p.link.href)}>{p.link.rotulo}</a>
+                    {p.link.descricao && <span class="formato"> ({p.link.descricao})</span>}
+                  </p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <aside class="contato" data-contato aria-labelledby="t-contato">
+      <h2 id="t-contato">{contato.titulo}</h2>
+      <dl>
+        {
+          contato.itens.map((i) => (
+            <div>
+              <dt>{i.rotulo}</dt>
+              <dd><Texto texto={i.valor} /></dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="nota">
+        Para falar diretamente com a coordenação, veja a página <a href={url('/coordenacao/')}>Coordenação</a>.
+      </p>
+    </aside>
+  </div>
 </Base>
+
+<style>
+  .grade {
+    display: grid;
+    gap: var(--esp-8);
+    padding-block: var(--esp-8) var(--esp-9);
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .grade {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+    .contato {
+      position: sticky;
+      top: var(--esp-5);
+    }
+  }
+  .perguntas {
+    border-bottom: 1px solid var(--nevoa);
+  }
+  details {
+    border-top: 1px solid var(--nevoa);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--esp-5);
+    padding: var(--esp-5) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .pergunta {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    font-weight: 700;
+    font-stretch: var(--largura-titulo);
+    line-height: 1.15;
+  }
+  summary:hover .pergunta {
+    color: var(--roxo);
+  }
+  /* Sinal de mais que vira menos: duas barras desenhadas em CSS */
+  .sinal {
+    position: relative;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .sinal::before,
+  .sinal::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 3px;
+    margin-top: -1.5px;
+    background: var(--roxo);
+    transition: transform 200ms ease;
+  }
+  .sinal::after {
+    transform: rotate(90deg);
+  }
+  details[open] .sinal::after {
+    transform: rotate(0deg);
+  }
+  .resposta {
+    max-width: var(--medida);
+    padding: 0 0 var(--esp-6);
+  }
+  .resposta p + p {
+    margin-top: var(--esp-3);
+  }
+  details[open] .resposta {
+    animation: abrir 220ms ease-out;
+  }
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      transform: translateY(-0.4rem);
+    }
+  }
+  .formato {
+    color: var(--cinza);
+  }
+
+  .contato {
+    padding: var(--esp-6);
+    background: var(--roxo-noite);
+    color: var(--branco);
+    border-top: var(--traco) solid var(--pessego);
+  }
+  .contato h2 {
+    font-size: var(--fs-h3);
+    margin-bottom: var(--esp-5);
+  }
+  .contato dl {
+    margin: 0;
+    display: grid;
+    gap: var(--esp-4);
+  }
+  .contato dt {
+    font-size: var(--fs-peq);
+    font-weight: 650;
+    color: var(--pessego);
+  }
+  .contato dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .contato :global(a) {
+    color: var(--branco);
+  }
+  .contato :global(.dica) {
+    color: var(--lavanda);
+  }
+  .nota {
+    margin-top: var(--esp-6);
+    padding-top: var(--esp-4);
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    font-size: 1rem;
+  }
+</style>
