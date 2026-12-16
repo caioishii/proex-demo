@@ -1,0 +1,44 @@
+---
+/** Onda da marca (decorativa). O SVG é gerado no build; a deriva só existe com `animada`. */
+import { gerarOnda, type OpcoesOnda } from '../lib/onda';
+
+interface Props {
+  semente: number;
+  origem: [number, number];
+  /** largura/altura da área onde a onda aparece (ex.: 2.4 para 2400×1000). */
+  proporcao: number;
+  tema?: OpcoesOnda['tema'];
+  tamanho?: OpcoesOnda['tamanho'];
+  animada?: boolean;
+  class?: string;
+}
+const { semente, origem, proporcao, tema = 'escuro', tamanho = 'grande', animada = false, class: classe } = Astro.props;
+const svg = gerarOnda({ semente, origem, largura: 1000 * proporcao, altura: 1000, tema, tamanho });
+---
+<div class:list={['onda', { 'onda--animada': animada }, classe]} set:html={svg} />
+
+<style>
+  .onda {
+    position: relative;
+    overflow: hidden;
+  }
+  .onda :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .onda--animada :global(.onda-aneis) {
+    animation: deriva 48s ease-in-out infinite alternate;
+  }
+  @keyframes deriva {
+    to {
+      transform: rotate(4deg) scale(1.04);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .onda--animada :global(.onda-aneis) {
+      animation: none;
+    }
+  }
+</style>
