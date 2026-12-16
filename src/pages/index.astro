@@ -8,25 +8,14 @@ import { pagina } from '../conteudo/inicio';
 import { url } from '../lib/url';
 
 const [estudantes, servidores, sociedade] = pagina.publicos;
-const ondas: Record<string, { semente: number; origem: [number, number] }> = {
-  estudante: { semente: 101, origem: [0.5, 1.3] },
-  servidor: { semente: 23, origem: [0.95, 1.2] },
-  sociedade: { semente: 59, origem: [0.05, 1.25] },
-};
-const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' | 'escuro' }[] = [
-  { semente: 11, origem: [0.06, 1.15], tema: 'escuro' },
-  { semente: 31, origem: [0.95, -0.2], tema: 'claro' },
-  { semente: 43, origem: [0.1, -0.15], tema: 'escuro' },
-];
 ---
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
   <AberturaPagina
     frase={pagina.abertura.frase}
     continuacao={pagina.abertura.continuacao}
     lead={pagina.abertura.lead}
-    semente={7}
-    origem={[0.5, 1.3]}
-    proporcao={2.6}
+    foto={pagina.foto}
+    onda={{ semente: 7, origem: [0.5, 1.3], proporcao: 4.5 }}
     animada
   >
     <div class="acoes-abertura">
@@ -38,9 +27,9 @@ const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' |
   <section class="publicos" aria-labelledby="t-publicos">
     <h2 id="t-publicos" class="visualmente-oculto">Para quem é o PROEX</h2>
     <div class="envoltorio grade-blocos">
-      <Bloco id={estudantes.id} tema="claro" largo titulo={estudantes.titulo} frase={estudantes.frase} links={estudantes.links} onda={ondas.estudante} />
-      <Bloco id={servidores.id} tema="escuro" titulo={servidores.titulo} frase={servidores.frase} links={servidores.links} onda={ondas.servidor} />
-      <Bloco id={sociedade.id} tema="claro" titulo={sociedade.titulo} frase={sociedade.frase} links={sociedade.links} onda={ondas.sociedade} />
+      <Bloco id={estudantes.id} tema="claro" largo titulo={estudantes.titulo} frase={estudantes.frase} links={estudantes.links} foto={estudantes.foto} />
+      <Bloco id={servidores.id} tema="escuro" titulo={servidores.titulo} frase={servidores.frase} links={servidores.links} foto={servidores.foto} />
+      <Bloco id={sociedade.id} tema="claro" titulo={sociedade.titulo} frase={sociedade.frase} links={sociedade.links} foto={sociedade.foto} />
     </div>
   </section>
 
@@ -76,8 +65,8 @@ const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' |
     <div class="envoltorio">
       <h2 id="t-conheca" class="titulo-esquerda">{pagina.conhecaMais.titulo}</h2>
       <ul class="cartoes">
-        {pagina.conhecaMais.cartoes.map((c, i) => (
-          <li><Cartao titulo={c.rotulo} linha={c.linha} href={c.href} onda={ondasCartoes[i]} /></li>
+        {pagina.conhecaMais.cartoes.map((c) => (
+          <li><Cartao titulo={c.rotulo} linha={c.linha} href={c.href} foto={c.foto} /></li>
         ))}
       </ul>
     </div>

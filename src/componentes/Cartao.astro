@@ -1,26 +1,20 @@
 ---
-/** Cartão de link: uma onda pequena (ou foto futura), título e uma linha. O cartão inteiro é o link. */
+/** Cartão de link: título e uma linha; com foto, ela vem em cima. O cartão inteiro é o link. */
+import type { Foto } from '../conteudo/tipos';
+import { srcFoto } from '../lib/foto';
 import { url } from '../lib/url';
-import Onda from './Onda.astro';
 
 interface Props {
   titulo: string;
   linha: string;
   href: string;
-  onda: { semente: number; origem: [number, number]; tema?: 'claro' | 'escuro' };
-  imagem?: { src: string; alt: string };
+  foto?: Foto;
 }
-const { titulo, linha, href, onda, imagem } = Astro.props;
+const { titulo, linha, href, foto } = Astro.props;
 const destino = /^https?:/.test(href) ? href : url(href);
 ---
-<a class="cartao" href={destino}>
-  {
-    imagem ? (
-      <img class="visual" src={imagem.src} alt="" loading="lazy" />
-    ) : (
-      <Onda class="visual" semente={onda.semente} origem={onda.origem} proporcao={1.6} tema={onda.tema ?? 'escuro'} tamanho="pequena" />
-    )
-  }
+<a class:list={['cartao', { 'cartao--foto': foto }]} href={destino}>
+  {foto && <img class="foto" src={srcFoto(foto)} alt="" loading="lazy" />}
   <span class="titulo">{titulo}</span>
   <span class="linha">{linha}</span>
 </a>
@@ -30,10 +24,25 @@ const destino = /^https?:/.test(href) ? href : url(href);
     display: grid;
     gap: var(--esp-2);
     align-content: start;
+    height: 100%;
+    padding: var(--esp-6);
+    border-radius: var(--raio-cartao);
+    background: var(--nevoa-clara);
     color: var(--preto);
     text-decoration: none;
+    transition: background-color 150ms ease;
   }
-  .cartao :global(.visual) {
+  .cartao:hover {
+    background: var(--lavanda);
+  }
+  .cartao--foto {
+    padding: 0;
+    background: none;
+  }
+  .cartao--foto:hover {
+    background: none;
+  }
+  .foto {
     aspect-ratio: 1.6;
     width: 100%;
     margin-bottom: var(--esp-3);
@@ -54,8 +63,5 @@ const destino = /^https?:/.test(href) ? href : url(href);
   .cartao:hover .titulo {
     text-decoration: underline;
     text-underline-offset: 0.15em;
-  }
-  .cartao:focus-visible {
-    border-radius: var(--raio-cartao);
   }
 </style>

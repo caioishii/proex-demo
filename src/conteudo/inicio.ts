@@ -1,5 +1,5 @@
 /** Página Início. Fatos: docs/fatos.md (Geral, O Programa). */
-import type { Link, Pagina } from './tipos';
+import type { Foto, Link, Pagina } from './tipos';
 
 export interface LinkBloco {
   rotulo: string;
@@ -12,6 +12,8 @@ export interface Publico {
   frase: string;
   /** O primeiro é o principal. */
   links: [LinkBloco, LinkBloco];
+  /** Foto opcional na parte de baixo do bloco. */
+  foto?: Foto;
 }
 
 export const pagina: Pagina & {
@@ -19,7 +21,7 @@ export const pagina: Pagina & {
   publicos: Publico[];
   tripe: { titulo: string; itens: { titulo: string; frase: string; texto: string }[] };
   comoFunciona: { titulo: string; nota: string; passos: string[]; link: string };
-  conhecaMais: { titulo: string; cartoes: (Link & { linha: string })[] };
+  conhecaMais: { titulo: string; cartoes: (Link & { linha: string; foto?: Foto })[] };
   duvidas: { texto: string; link: string };
 } = {
   titulo: 'Início',

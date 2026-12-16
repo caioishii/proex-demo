@@ -1,5 +1,10 @@
 ---
-/** Abertura das páginas: título de abertura e linha de apoio centralizados, e um painel de onda. */
+/**
+ * Abertura das páginas: título de abertura e linha de apoio centralizados.
+ * Embaixo, uma foto (quando houver) ou a onda da marca (só onde a página pedir); sem nenhuma das duas, nada.
+ */
+import type { Foto } from '../conteudo/tipos';
+import { srcFoto } from '../lib/foto';
 import Onda from './Onda.astro';
 import TituloAbertura from './TituloAbertura.astro';
 
@@ -7,28 +12,37 @@ interface Props {
   frase: string;
   continuacao: string;
   lead?: string;
-  semente: number;
-  origem: [number, number];
+  foto?: Foto;
+  onda?: { semente: number; origem: [number, number]; proporcao?: number };
   animada?: boolean;
-  /** largura/altura do painel da onda */
-  proporcao?: number;
 }
-const { frase, continuacao, lead, semente, origem, animada = false, proporcao = 3.4 } = Astro.props;
+const { frase, continuacao, lead, foto, onda, animada = false } = Astro.props;
 ---
-<section class:list={['abertura', { 'abertura--animada': animada }]}>
+<section class:list={['abertura', { 'abertura--animada': animada, 'abertura--so-texto': !foto && !onda }]}>
   <div class="envoltorio texto">
     <TituloAbertura frase={frase} continuacao={continuacao} />
     {lead && <p class="lead-abertura">{lead}</p>}
     <slot />
   </div>
-  <div class="envoltorio">
-    <Onda class="painel" semente={semente} origem={origem} proporcao={proporcao} animada={animada} />
-  </div>
+  {
+    (foto || onda) && (
+      <div class="envoltorio">
+        {foto ? (
+          <img class="painel foto" src={srcFoto(foto)} alt={foto.alt} />
+        ) : (
+          <Onda class="painel" semente={onda!.semente} origem={onda!.origem} proporcao={onda!.proporcao ?? 3.4} animada={animada} />
+        )}
+      </div>
+    )
+  }
 </section>
 
 <style>
   .abertura {
     padding-top: clamp(3rem, 1.5rem + 6vw, 7rem);
+  }
+  .abertura--so-texto {
+    padding-bottom: clamp(1rem, 0.5rem + 2vw, 2rem);
   }
   .texto {
     display: grid;
@@ -72,8 +86,14 @@ const { frase, continuacao, lead, semente, origem, animada = false, proporcao = 
     }
   }
   .abertura :global(.painel) {
+    display: block;
+    width: 100%;
     margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-    height: clamp(11rem, 6rem + 16vw, 22rem);
+    height: clamp(8rem, 4rem + 9vw, 13rem);
     border-radius: var(--raio-bloco);
+    object-fit: cover;
+  }
+  .abertura :global(.foto) {
+    height: clamp(14rem, 6rem + 22vw, 30rem);
   }
 </style>

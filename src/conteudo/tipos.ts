@@ -5,6 +5,14 @@ export interface Pagina {
   titulo: string;
   /** Descrição para a meta description. */
   descricao: string;
+  /** Foto opcional abaixo do título de abertura (veja "Fotos" no README). */
+  foto?: Foto;
+}
+
+/** Foto real do programa. `src` relativo a public/ (ex.: '/fotos/campus.jpg'); `alt` descreve a foto. */
+export interface Foto {
+  src: string;
+  alt: string;
 }
 
 export interface ItemNavegacao {

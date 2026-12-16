@@ -13,7 +13,7 @@ const [alunos, servidores] = pagina.publicos;
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
   <IconesFormulario />
   <BarraPagina titulo={pagina.titulo} acao={{ rotulo: 'Inscrever-se', href: '#f-alunos-form' }} />
-  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} semente={101} origem={[0.5, 1.3]} />
+  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} foto={pagina.foto} />
 
   <div class="envoltorio corpo">
     <Abas abas={pagina.publicos.map((p) => ({ id: p.id, rotulo: p.rotulo }))} rotulo="Quem vai se inscrever">

@@ -79,3 +79,17 @@ test.describe('sem JavaScript no celular', () => {
     expect(dentro).toBe(true);
   });
 });
+
+test.describe('sem fotos, nada de painel vazio', () => {
+  for (const caminho of ['o-programa/', 'coordenacao/', 'participe/', 'desafios/', 'contato/'])
+    test(`páginas internas abrem sem painel de onda: ${caminho}`, async ({ page }) => {
+      await page.goto(caminho);
+      await expect(page.locator('main .onda, main .foto')).toHaveCount(0);
+    });
+
+  test('a Início tem uma só onda, na abertura', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('main .onda')).toHaveCount(1);
+    await expect(page.locator('.abertura .onda')).toHaveCount(1);
+  });
+});

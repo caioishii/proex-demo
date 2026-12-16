@@ -1,22 +1,21 @@
 ---
-/** Bloco grande (como os de produto): título, uma frase, dois links e a onda embaixo, sem texto por cima. */
+/** Bloco grande (como os de produto): título, uma frase e dois links. Com foto, ela ocupa a parte de baixo. */
+import type { Foto } from '../conteudo/tipos';
+import { srcFoto } from '../lib/foto';
 import { url } from '../lib/url';
-import Onda from './Onda.astro';
 
 interface Props {
   tema: 'claro' | 'escuro';
   titulo: string;
   frase: string;
   links: { rotulo: string; href: string }[];
-  onda: { semente: number; origem: [number, number] };
-  /** Foto futura: quando existir, entra no lugar da onda. */
-  imagem?: { src: string; alt: string };
+  foto?: Foto;
   largo?: boolean;
   id?: string;
 }
-const { tema, titulo, frase, links, onda, imagem, largo = false, id } = Astro.props;
+const { tema, titulo, frase, links, foto, largo = false, id } = Astro.props;
 ---
-<article class:list={['bloco', `bloco--${tema}`, { 'bloco--largo': largo }]} data-publico={id}>
+<article class:list={['bloco', `bloco--${tema}`, { 'bloco--largo': largo, 'bloco--foto': foto }]} data-publico={id}>
   <div class="texto">
     <h3>{titulo}</h3>
     <p>{frase}</p>
@@ -33,22 +32,20 @@ const { tema, titulo, frase, links, onda, imagem, largo = false, id } = Astro.pr
       }
     </div>
   </div>
-  {
-    imagem ? (
-      <img class="imagem" src={imagem.src} alt={imagem.alt} loading="lazy" />
-    ) : (
-      <Onda class="onda-bloco" semente={onda.semente} origem={onda.origem} proporcao={largo ? 4 : 2} tema={tema} tamanho="pequena" />
-    )
-  }
+  {foto && <img class="foto" src={srcFoto(foto)} alt={foto.alt} loading="lazy" />}
 </article>
 
 <style>
   .bloco {
     display: grid;
-    grid-template-rows: auto 1fr;
+    align-content: center;
     overflow: hidden;
     border-radius: var(--raio-bloco);
     text-align: center;
+  }
+  .bloco--foto {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
   }
   .bloco--claro {
     background: var(--nevoa-clara);
@@ -61,7 +58,10 @@ const { tema, titulo, frase, links, onda, imagem, largo = false, id } = Astro.pr
     display: grid;
     justify-items: center;
     gap: var(--esp-3);
-    padding: clamp(2.5rem, 1.5rem + 3vw, 3.75rem) var(--esp-5) var(--esp-5);
+    padding: clamp(2.5rem, 1.5rem + 3vw, 4rem) var(--esp-5);
+  }
+  .bloco--foto .texto {
+    padding-bottom: var(--esp-5);
   }
   h3 {
     font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
@@ -93,16 +93,10 @@ const { tema, titulo, frase, links, onda, imagem, largo = false, id } = Astro.pr
     background: var(--branco);
     color: var(--roxo-noite);
   }
-  .bloco :global(.onda-bloco),
-  .imagem {
-    min-height: clamp(11rem, 8rem + 10vw, 17rem);
+  .foto {
     width: 100%;
+    height: 100%;
+    min-height: clamp(11rem, 8rem + 10vw, 17rem);
     object-fit: cover;
-    /* a onda nasce do fundo do bloco, sem emenda */
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
-    mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  }
-  .bloco--largo :global(.onda-bloco) {
-    min-height: clamp(11rem, 7rem + 12vw, 20rem);
   }
 </style>

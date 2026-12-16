@@ -35,3 +35,16 @@ Os textos de cada página ficam em `src/conteudo/`; os campos dos formulários, 
 ## Publicação
 
 Cada envio para a `main` publica o site no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
+
+## Fotos
+
+O site está pronto para receber fotos reais do programa (campus, estudantes em projetos, equipe).
+Sem foto, cada lugar simplesmente não mostra imagem. Use só fotos do PROEX ou da UFSCar com permissão de uso.
+
+1. Coloque o arquivo em `public/fotos/` (JPG com cerca de 1600 px de largura).
+2. Indique a foto no conteúdo, com um texto alternativo que descreva o que aparece:
+   - **abaixo do título de qualquer página:** em `src/conteudo/<página>.ts`, acrescente
+     `foto: { src: '/fotos/arquivo.jpg', alt: 'Estudantes apresentando um projeto na praça' }`;
+   - **parte de baixo de um bloco da Início:** em `src/conteudo/inicio.ts`, no público desejado (`publicos`);
+   - **topo de um cartão de "Conheça mais":** em `src/conteudo/inicio.ts`, no cartão desejado (`conhecaMais.cartoes`).
+3. Rode `npm run dev` e confira.
