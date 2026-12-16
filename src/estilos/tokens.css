@@ -19,9 +19,6 @@
   /* Tipografia: Instrument Sans (corpo e títulos) e Newsreader (continuação do título de abertura) */
   --fonte: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
   --fonte-serifa: 'Newsreader Variable', 'Newsreader', Georgia, serif;
-  /* Transição: os componentes antigos ainda usam font-stretch; 100% = largura normal */
-  --largura-titulo: 100%;
-  --largura-cartaz: 100%;
 
   --fs-peq: 0.875rem;
   --fs-corpo: 1.125rem;
@@ -29,7 +26,6 @@
   --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
   --fs-h2: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
   --fs-h1: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
-  --fs-cartaz: clamp(3.5rem, 0.9rem + 10.5vw, 10.5rem);
   --fs-abertura: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
 
   /* Barras fixas no topo */

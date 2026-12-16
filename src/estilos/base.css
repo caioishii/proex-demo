@@ -172,12 +172,11 @@ a:hover {
 .a-confirmar {
   display: inline-block;
   padding: 0.05em 0.45em;
-  border-radius: 2px;
+  border-radius: var(--raio-pilula);
   background: var(--pessego-claro);
   color: var(--roxo-noite);
   font-size: 0.8125rem;
-  font-weight: 650;
-  font-stretch: 100%;
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.5;
   vertical-align: 0.1em;
@@ -185,7 +184,6 @@ a:hover {
 }
 .pendencia .dica {
   margin-left: 0.4em;
-  font-stretch: 100%;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--cinza);
@@ -200,9 +198,9 @@ a:hover {
 
 /* Bloco que envolve um formulário nas páginas Participe e Desafios */
 .bloco-form {
-  padding: var(--esp-7) clamp(var(--esp-4), 4vw, var(--esp-8));
+  padding: clamp(1.5rem, 0.75rem + 3.5vw, 4rem);
+  border-radius: var(--raio-bloco);
   background: var(--nevoa-clara);
-  border-top: var(--traco) solid var(--roxo);
 }
 .bloco-form input[type='text'],
 .bloco-form input[type='email'],
@@ -212,7 +210,8 @@ a:hover {
   background: var(--branco);
 }
 .titulo-form {
-  font-size: var(--fs-h2);
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  letter-spacing: -0.025em;
   margin-bottom: var(--esp-6);
 }
 
