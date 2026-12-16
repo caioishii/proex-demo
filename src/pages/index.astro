@@ -120,18 +120,24 @@ const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' |
     list-style: none;
     counter-reset: passo;
   }
-  @media (min-width: 48rem) {
-    .passos-resumo {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-  }
   .passos-resumo li {
     counter-increment: passo;
     display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
     gap: var(--esp-3);
-    align-content: start;
+    align-items: baseline;
     padding-top: var(--esp-4);
     border-top: 1px solid var(--nevoa);
+  }
+  /* Cinco colunas só onde cabem; antes disso, lista com o número ao lado */
+  @media (min-width: 60rem) {
+    .passos-resumo {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .passos-resumo li {
+      grid-template-columns: none;
+      align-content: start;
+    }
   }
   .passos-resumo li::before {
     content: counter(passo);
@@ -175,7 +181,7 @@ const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' |
     padding: 0;
     list-style: none;
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 60rem) {
     .tripe {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--esp-7);
