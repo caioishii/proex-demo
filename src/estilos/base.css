@@ -1,0 +1,176 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--esp-5);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--fs-corpo);
+  line-height: 1.55;
+  color: var(--preto);
+  background: var(--branco);
+  font-kerning: normal;
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-stretch: var(--largura-titulo);
+  font-weight: 760;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+  max-width: var(--medida);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--roxo);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.envoltorio {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--esp-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--preto);
+  color: var(--branco);
+  font-weight: 600;
+}
+.pular:focus {
+  top: var(--esp-4);
+}
+
+/* Botões: retângulos firmes, como placas */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 3rem;
+  padding: 0.75rem 1.375rem;
+  border: 2px solid var(--roxo);
+  border-radius: var(--raio);
+  background: var(--roxo);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 650;
+  font-stretch: 88%;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.botao:hover {
+  background: var(--roxo-escuro);
+  border-color: var(--roxo-escuro);
+}
+.botao--contorno {
+  background: transparent;
+  color: var(--roxo);
+}
+.botao--contorno:hover {
+  background: var(--roxo);
+  color: var(--branco);
+}
+.botao--pessego {
+  background: var(--pessego);
+  border-color: var(--pessego);
+  color: var(--roxo-noite);
+}
+.botao--pessego:hover {
+  background: var(--branco);
+  border-color: var(--branco);
+  color: var(--roxo-noite);
+}
+
+/* Seção com régua grossa: a assinatura de sinalização do site */
+.secao {
+  padding-block: var(--esp-9);
+}
+.secao--nevoa {
+  background: var(--nevoa-clara);
+}
+.titulo-secao {
+  padding-top: var(--esp-4);
+  border-top: var(--traco) solid currentColor;
+  margin-bottom: var(--esp-6);
+  max-width: 22ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

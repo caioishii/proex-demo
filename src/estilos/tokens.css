@@ -1,0 +1,48 @@
+/* Identidade PROEX (demonstração): só as cores da marca; o resto é sistema próprio. */
+:root {
+  /* Cores da marca */
+  --roxo: #5a0fb0;
+  --roxo-noite: #25084f;
+  --pessego: #fdb46e; /* só sobre roxo ou roxo-noite */
+  --azul: #1a7cff; /* só contorno de foco */
+  --nevoa: #c8d1db;
+  --nevoa-clara: #eef2f7;
+  --branco: #ffffff;
+  --preto: #000000;
+
+  /* Tons derivados (contraste AA conferido) */
+  --cinza: #4a5260; /* texto secundário sobre branco/névoa clara: 7,9:1 */
+  --lavanda: #cdbdf2; /* texto secundário sobre roxo-noite: 9,6:1 */
+  --pessego-claro: #fee3c6; /* fundo da etiqueta "a confirmar" (texto roxo-noite) */
+  --roxo-escuro: #45088a; /* hover de botão roxo */
+
+  /* Tipografia: uma família, Archivo, com eixo de largura */
+  --fonte: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --largura-titulo: 68%;
+  --largura-cartaz: 62%;
+
+  --fs-peq: 0.875rem;
+  --fs-corpo: 1.125rem;
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-h2: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --fs-h1: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
+  --fs-cartaz: clamp(3.5rem, 0.9rem + 10.5vw, 10.5rem);
+
+  /* Espaços (escala 4/8) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4.5rem;
+  --esp-9: clamp(4rem, 2rem + 8vw, 8rem);
+
+  --medida: 68ch;
+  --largura-max: 77.5rem;
+  --margem: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --raio: 4px;
+  --traco: 4px; /* régua grossa de sinalização */
+}

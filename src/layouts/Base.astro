@@ -1,0 +1,43 @@
+---
+import '../estilos/base.css';
+import Cabecalho from '../componentes/Cabecalho.astro';
+import FaixaDemo from '../componentes/FaixaDemo.astro';
+import Rodape from '../componentes/Rodape.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  escuro?: boolean;
+}
+const { titulo, descricao, escuro = false } = Astro.props;
+const tituloCompleto = titulo === 'Início' ? 'PROEX · UFSCar' : `${titulo} · PROEX UFSCar`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#25084f" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{tituloCompleto}</title>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <FaixaDemo />
+    <Cabecalho escuro={escuro} />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>
