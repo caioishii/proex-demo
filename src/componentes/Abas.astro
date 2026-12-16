@@ -53,9 +53,13 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
       } catch {
         hash = '';
       }
-      const i = ids.indexOf(hash);
+      let i = ids.indexOf(hash);
+      // Endereço de algo dentro de um painel (ex.: #f-servidores-form): abre a aba desse painel.
+      const dentro = i < 0 && hash ? document.getElementById(hash)?.closest('[role="tabpanel"]') : null;
+      if (dentro) i = paineis.indexOf(dentro as HTMLElement);
       if (i >= 0 || inicial) escolher(i >= 0 ? i : 0);
-      return i >= 0;
+      if (dentro && i >= 0) document.getElementById(hash)!.scrollIntoView({ block: 'start' });
+      return i >= 0 && !dentro;
     };
     abas.forEach((aba, i) => {
       aba.addEventListener('click', () => escolher(i, { endereco: true }));

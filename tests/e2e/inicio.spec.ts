@@ -80,3 +80,11 @@ test('a Início fica leve', async ({ request }) => {
   const html = await (await request.get('./')).text();
   expect(html.length).toBeLessThan(150_000);
 });
+
+test('passos animam ao rolar no site publicado, onde há suporte', async ({ page }) => {
+  await page.goto('./');
+  const suporta = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
+  test.skip(!suporta, 'navegador sem animação ligada à rolagem');
+  const nomes = await page.locator('ol.passos-resumo > li').evaluateAll((ls) => ls.map((l) => getComputedStyle(l).animationName));
+  expect(nomes).toEqual(Array(5).fill('aparecer'));
+});

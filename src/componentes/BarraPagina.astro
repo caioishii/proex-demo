@@ -45,13 +45,19 @@ const hrefAcao = acao && (acao.href.startsWith('#') ? acao.href : url(acao.href)
     const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-secoes] a')];
     if (!links.length) continue;
     const alvos = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let marcado = '';
     const marcar = (id: string) => {
+      // Só mexe quando a seção muda: assim a rolagem lateral feita pela pessoa não é desfeita.
+      if (id === marcado) return;
+      marcado = id;
       for (const a of links) {
         if (a.hash === `#${id}`) {
           a.setAttribute('aria-current', 'true');
           // no celular a lista rola na horizontal: mantém o link atual à vista, sem rolar a página
-          if (lista && lista.scrollWidth > lista.clientWidth)
-            lista.scrollTo({ left: a.offsetLeft - lista.clientWidth / 2 + a.offsetWidth / 2 });
+          if (lista && lista.scrollWidth > lista.clientWidth) {
+            const esquerda = a.getBoundingClientRect().left - lista.getBoundingClientRect().left + lista.scrollLeft;
+            lista.scrollTo({ left: esquerda - lista.clientWidth / 2 + a.offsetWidth / 2 });
+          }
         } else a.removeAttribute('aria-current');
       }
     };
@@ -89,6 +95,12 @@ const hrefAcao = acao && (acao.href.startsWith('#') ? acao.href : url(acao.href)
     z-index: 20;
     background: var(--branco);
     border-bottom: 1px solid rgb(200 209 219 / 0.6);
+  }
+  /* Sem JS no celular o topo não fica fixo (ele quebra em várias linhas); a barra da página sobe para o topo */
+  @media (max-width: 59.99rem) {
+    :global(html:not(.js)) .barra-pagina {
+      top: 0;
+    }
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .barra-pagina {

@@ -91,3 +91,9 @@ test('#servidores deixa a escolha de público visível abaixo das barras', async
   await page.goto('participe/#servidores');
   await abaixoDasBarras(page, page.getByRole('tablist'));
 });
+
+test('recarregar com o endereço do formulário de Servidores abre essa aba', async ({ page }) => {
+  await page.goto('participe/#f-servidores-form');
+  await expect(page.getByRole('tab', { name: 'Servidores' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#f-servidores-form')).toBeInViewport();
+});

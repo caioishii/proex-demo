@@ -154,8 +154,12 @@ const ondasCartoes: { semente: number; origem: [number, number]; tema: 'claro' |
   /* Os passos aparecem um a um ao rolar, só onde há animação ligada à rolagem.
      Sem suporte (ou com movimento reduzido) eles ficam parados e visíveis. */
   @supports (animation-timeline: view()) {
+    /* Só propriedades separadas: o minificador juntaria tudo num atalho com view(),
+       que o navegador rejeita, e a animação sumiria do site publicado. */
     .passos-resumo li {
-      animation: aparecer linear both;
+      animation-name: aparecer;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 10% cover 30%;
     }

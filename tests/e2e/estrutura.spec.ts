@@ -51,3 +51,31 @@ test('barra do topo fica no topo ao rolar', async ({ page }) => {
   const topo = (await page.locator('header.cabecalho').boundingBox())!;
   expect(Math.round(topo.y)).toBe(0);
 });
+
+test('no celular, rolar a página não desfaz a rolagem lateral da barra', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('o-programa/');
+  const lista = page.locator('[data-secoes]');
+  await lista.evaluate((l) => (l.scrollLeft = l.scrollWidth));
+  const antes = await lista.evaluate((l) => l.scrollLeft);
+  expect(antes).toBeGreaterThan(0);
+  await page.mouse.wheel(0, 60);
+  await page.waitForTimeout(400);
+  expect(await lista.evaluate((l) => l.scrollLeft)).toBe(antes);
+});
+
+test.describe('sem JavaScript no celular', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  test('a barra da página fica visível ao rolar', async ({ page }) => {
+    await page.goto('o-programa/');
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(300);
+    const barra = page.locator('nav[aria-label="Nesta página"]');
+    const caixa = (await barra.boundingBox())!;
+    const dentro = await page.evaluate(
+      ([x, y]) => !!document.elementFromPoint(x, y)?.closest('nav[aria-label="Nesta página"]'),
+      [caixa.x + 20, caixa.y + caixa.height / 2],
+    );
+    expect(dentro).toBe(true);
+  });
+});

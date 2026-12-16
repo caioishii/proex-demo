@@ -180,6 +180,9 @@ const atual = Astro.url.pathname.replace(/\/?$/, '/');
       flex-wrap: wrap;
       gap: 0 var(--esp-4);
     }
+    :global(html:not(.js)) .cabecalho {
+      position: relative;
+    }
     :global(html:not(.js)) .barra {
       height: auto;
       flex-wrap: wrap;

@@ -33,3 +33,15 @@ describe('gerarOnda', () => {
     expect(a.filter((x) => b.includes(x))).toEqual([]);
   });
 });
+
+describe('cores da onda', () => {
+  // Paleta de tokens.css mais os dois roxos derivados do degradê (Task 2) e o branco.
+  const permitidas = new Set(['#25084f', '#4a0e99', '#6b2bc4', '#5a0fb0', '#cdbdf2', '#fdb46e', '#1a7cff', '#eef2f7', '#c8d1db', '#ffffff', '#fff']);
+  test('só usa cores da paleta', () => {
+    for (const tema of ['escuro', 'claro'] as const)
+      for (const tamanho of ['grande', 'pequena'] as const) {
+        const svg = gerarOnda({ semente: 3, origem: [0.5, 1.2], largura: 1200, altura: 400, tema, tamanho });
+        for (const c of svg.match(/#[0-9a-f]{3,6}\b/gi) ?? []) expect(permitidas, c).toContain(c.toLowerCase());
+      }
+  });
+});
