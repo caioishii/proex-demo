@@ -1,6 +1,90 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Pessoa from '../../componentes/Pessoa.astro';
+import Texto from '../../componentes/Texto.astro';
+import TopoPagina from '../../componentes/TopoPagina.astro';
+import { pagina } from '../../conteudo/coordenacao';
 ---
-<Base titulo="Coordenação" descricao="Coordenação · PROEX UFSCar">
-  <div class="envoltorio"><h1>Coordenação</h1></div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+
+  <div class="envoltorio corpo">
+    <section class="equipe" aria-labelledby="t-equipe">
+      <p class="atribuicoes"><Texto texto={pagina.atribuicoes} /></p>
+      <h2 id="t-equipe" class="visualmente-oculto">{pagina.equipeTitulo}</h2>
+      <ul class="pessoas">
+        {pagina.pessoas.map((p) => <Pessoa {...p} />)}
+      </ul>
+    </section>
+
+    <section class="atendimento" aria-labelledby="t-atendimento">
+      <h2 id="t-atendimento">{pagina.atendimento.titulo}</h2>
+      <dl>
+        {pagina.atendimento.itens.map((i) => (
+          <div>
+            <dt>{i.rotulo}</dt>
+            <dd><Texto texto={i.valor} /></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
 </Base>
+
+<style>
+  .corpo {
+    display: grid;
+    gap: var(--esp-8);
+    padding-block: var(--esp-7) var(--esp-9);
+  }
+  @media (min-width: 60rem) {
+    .corpo {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      align-items: start;
+    }
+    .atendimento {
+      position: sticky;
+      top: var(--esp-6);
+    }
+  }
+  .atribuicoes {
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    margin-bottom: var(--esp-6);
+  }
+  .pessoas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--nevoa);
+  }
+  .atendimento {
+    padding: var(--esp-6);
+    background: var(--roxo-noite);
+    color: var(--branco);
+  }
+  .atendimento h2 {
+    font-size: var(--fs-h3);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    margin-bottom: var(--esp-5);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--esp-4);
+  }
+  dt {
+    color: var(--pessego);
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  dd {
+    margin: 0;
+  }
+  .atendimento :global(a) {
+    color: var(--branco);
+  }
+  .atendimento :global(.dica) {
+    color: var(--lavanda);
+  }
+</style>

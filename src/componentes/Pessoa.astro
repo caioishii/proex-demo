@@ -1,0 +1,74 @@
+---
+import { iniciais } from '../lib/iniciais';
+import Texto from './Texto.astro';
+
+interface Props {
+  nome: string;
+  funcao: string;
+  setor: string;
+  email: string;
+  foto?: string;
+}
+const { nome, funcao, setor, email, foto } = Astro.props;
+---
+<li class="pessoa" data-pessoa>
+  {foto ? <img class="retrato" src={foto} alt="" width="320" height="320" loading="lazy" /> : <div class="retrato" aria-hidden="true">{iniciais(nome)}</div>}
+  <div class="dados">
+    <h3><Texto texto={nome} /></h3>
+    <p class="funcao"><Texto texto={funcao} /></p>
+    <dl>
+      <div><dt>Setor</dt><dd><Texto texto={setor} /></dd></div>
+      <div><dt>E-mail</dt><dd><Texto texto={email} /></dd></div>
+    </dl>
+  </div>
+</li>
+
+<style>
+  .pessoa {
+    display: grid;
+    grid-template-columns: clamp(6rem, 22vw, 10rem) 1fr;
+    gap: var(--esp-5);
+    align-items: start;
+    padding-block: var(--esp-6);
+    border-top: 1px solid var(--nevoa);
+  }
+  .retrato {
+    aspect-ratio: 1;
+    width: 100%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--roxo);
+    color: var(--branco);
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: var(--largura-cartaz);
+    line-height: 1;
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: var(--esp-2);
+  }
+  .funcao {
+    font-weight: 600;
+    color: var(--roxo);
+    margin-bottom: var(--esp-4);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--esp-2);
+    font-size: 1rem;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--esp-3);
+  }
+  dt {
+    color: var(--cinza);
+  }
+  dd {
+    margin: 0;
+  }
+</style>
