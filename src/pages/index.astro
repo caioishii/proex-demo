@@ -1,6 +1,186 @@
 ---
 import Base from '../layouts/Base.astro';
+import SeletorPublico from '../componentes/SeletorPublico.astro';
+import Texto from '../componentes/Texto.astro';
+import { pagina } from '../conteudo/inicio';
+import { url } from '../lib/url';
 ---
-<Base titulo="Início" descricao="PROEX: estudantes, servidores e sociedade enfrentando demandas reais com o conhecimento da UFSCar." escuro>
-  <div class="envoltorio"><h1>PROEX</h1></div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao} escuro>
+  <section class="topo" aria-labelledby="titulo-inicio">
+    <div class="envoltorio">
+      <h1 id="titulo-inicio" class="cartaz">
+        {pagina.titulo1.map((linha, i) => (
+          <span class="linha" style={`--i:${i}`}><span>{linha}</span></span>
+        ))}
+      </h1>
+      <div class="topo-grade">
+        <p class="lead topo-lead">{pagina.lead}</p>
+        <SeletorPublico pergunta={pagina.perguntaPublico} publicos={pagina.publicos} />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-tripe">
+    <div class="envoltorio">
+      <h2 id="titulo-tripe" class="titulo-secao">Ensino, pesquisa e extensão no mesmo projeto</h2>
+      <ul class="tripe">
+        {pagina.tripe.map((t) => (
+          <li>
+            <h3>{t.titulo}</h3>
+            <p class="tripe-frase">{t.frase}</p>
+            <p class="tripe-texto">{t.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao secao--nevoa" aria-labelledby="titulo-como">
+    <div class="envoltorio">
+      <h2 id="titulo-como" class="titulo-secao">{pagina.comoFunciona.titulo}</h2>
+      <p class="nota"><Texto texto={pagina.comoFunciona.nota} /></p>
+      <ol class="passos-resumo">
+        {pagina.comoFunciona.passos.map((p) => <li><p>{p}</p></li>)}
+      </ol>
+      <a class="botao botao--contorno" href={url('/o-programa/#como-funciona')}>{pagina.comoFunciona.link}</a>
+    </div>
+  </section>
+
+  <section class="duvidas" aria-label="Dúvidas">
+    <div class="envoltorio duvidas-linha">
+      <p>{pagina.duvidas.texto}</p>
+      <a href={url('/contato/')}>{pagina.duvidas.link}</a>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .topo {
+    background: var(--roxo-noite);
+    color: var(--branco);
+    padding-block: var(--esp-7) var(--esp-9);
+    overflow: hidden;
+  }
+  .cartaz {
+    font-size: var(--fs-cartaz);
+    font-stretch: var(--largura-cartaz);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--esp-8);
+  }
+  .linha {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+  .linha > span {
+    display: block;
+    animation: subir 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: calc(var(--i) * 110ms + 80ms);
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  .topo-grade {
+    display: grid;
+    gap: var(--esp-7);
+    align-items: start;
+  }
+  .topo-lead {
+    color: var(--lavanda);
+    max-width: 34ch;
+  }
+  @media (min-width: 60rem) {
+    .topo-grade {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .tripe {
+    display: grid;
+    gap: var(--esp-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .tripe {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .tripe li {
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--nevoa);
+  }
+  .tripe h3 {
+    color: var(--roxo);
+    margin-bottom: var(--esp-3);
+  }
+  .tripe-frase {
+    font-size: var(--fs-lead);
+    font-weight: 650;
+    line-height: 1.25;
+    margin-bottom: var(--esp-2);
+  }
+  .tripe-texto {
+    color: var(--cinza);
+  }
+
+  .nota {
+    margin: calc(var(--esp-6) * -0.5) 0 var(--esp-6);
+    font-size: 1rem;
+  }
+  .passos-resumo {
+    display: grid;
+    gap: var(--esp-5);
+    margin: 0 0 var(--esp-7);
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+  @media (min-width: 60rem) {
+    .passos-resumo {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .passos-resumo li {
+    counter-increment: passo;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--esp-4);
+    align-items: start;
+    align-content: start;
+  }
+  @media (min-width: 60rem) {
+    .passos-resumo li {
+      grid-template-columns: 1fr;
+    }
+  }
+  .passos-resumo li::before {
+    content: counter(passo);
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    font-stretch: var(--largura-cartaz);
+    line-height: 0.8;
+    color: var(--roxo);
+    min-width: 1ch;
+  }
+
+  .duvidas {
+    border-top: 1px solid var(--nevoa);
+    padding-block: var(--esp-6);
+  }
+  .duvidas-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-4);
+    align-items: baseline;
+    font-size: var(--fs-lead);
+  }
+  .duvidas a {
+    font-weight: 650;
+  }
+</style>

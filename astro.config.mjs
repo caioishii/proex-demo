@@ -6,4 +6,5 @@ export default defineConfig({
   site: 'https://caioishii.github.io',
   base: '/proex-demo',
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
 });

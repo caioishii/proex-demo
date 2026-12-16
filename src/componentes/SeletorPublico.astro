@@ -1,0 +1,150 @@
+---
+import type { Publico } from '../conteudo/inicio';
+import { url } from '../lib/url';
+
+interface Props {
+  pergunta: string;
+  publicos: Publico[];
+}
+const { pergunta, publicos } = Astro.props;
+---
+<div class="seletor" data-seletor>
+  <p class="pergunta" id="seletor-pergunta">{pergunta}</p>
+  <div class="abas" role="tablist" aria-labelledby="seletor-pergunta">
+    {
+      publicos.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`aba-${p.id}`}
+          aria-controls={`painel-${p.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {p.rotulo}
+        </button>
+      ))
+    }
+  </div>
+  {
+    publicos.map((p) => (
+      <div class="painel" role="tabpanel" id={`painel-${p.id}`} aria-labelledby={`aba-${p.id}`} data-publico={p.id}>
+        <p class="painel-rotulo">{p.rotulo}</p>
+        <p class="painel-texto">{p.texto}</p>
+        <a class="botao botao--pessego" href={url(p.destino)}>
+          {p.acao}
+        </a>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-seletor]')) {
+    const abas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const paineis = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const escolher = (i: number, focar: boolean) => {
+      abas.forEach((a, j) => {
+        const ativa = i === j;
+        a.setAttribute('aria-selected', String(ativa));
+        a.tabIndex = ativa ? 0 : -1;
+        paineis[j].hidden = !ativa;
+      });
+      if (focar) abas[i].focus();
+    };
+    abas.forEach((aba, i) => {
+      aba.addEventListener('click', () => escolher(i, false));
+      aba.addEventListener('keydown', (e) => {
+        const n = abas.length;
+        const destino =
+          e.key === 'ArrowRight' ? (i + 1) % n
+          : e.key === 'ArrowLeft' ? (i - 1 + n) % n
+          : e.key === 'Home' ? 0
+          : e.key === 'End' ? n - 1
+          : -1;
+        if (destino >= 0) {
+          e.preventDefault();
+          escolher(destino, true);
+        }
+      });
+    });
+    escolher(0, false);
+    raiz.dataset.pronto = '';
+  }
+</script>
+
+<style>
+  .seletor {
+    color: var(--branco);
+  }
+  .pergunta {
+    font-size: var(--fs-peq);
+    font-weight: 600;
+    color: var(--lavanda);
+    margin-bottom: var(--esp-2);
+  }
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-5);
+  }
+  [role='tab'] {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid rgb(205 189 242 / 0.5);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--branco);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  [role='tab']:hover {
+    border-color: var(--branco);
+  }
+  [role='tab'][aria-selected='true'] {
+    background: var(--branco);
+    border-color: var(--branco);
+    color: var(--roxo-noite);
+  }
+  .painel {
+    padding: var(--esp-5);
+    border-left: var(--traco) solid var(--pessego);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .painel-rotulo {
+    display: none;
+    font-weight: 700;
+    color: var(--pessego);
+    margin-bottom: var(--esp-2);
+  }
+  .painel-texto {
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    margin-bottom: var(--esp-5);
+  }
+  [data-pronto] .painel:not([hidden]) {
+    animation: surgir 220ms ease-out;
+  }
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Sem JavaScript: os três públicos empilhados, sem abas */
+  :global(html:not(.js)) .abas,
+  :global(html:not(.js)) .pergunta {
+    display: none;
+  }
+  :global(html:not(.js)) .painel + .painel {
+    margin-top: var(--esp-4);
+  }
+  :global(html:not(.js)) .painel-rotulo {
+    display: block;
+  }
+</style>

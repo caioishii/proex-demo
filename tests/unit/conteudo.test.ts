@@ -22,3 +22,15 @@ describe('conteúdo', () => {
     });
   }
 });
+
+describe('Início', async () => {
+  const { pagina } = await import('../../src/conteudo/inicio');
+  it('tem os três públicos com texto e destino', () => {
+    expect(pagina.publicos.map((p) => p.id)).toEqual(['estudante', 'servidor', 'sociedade']);
+    for (const p of pagina.publicos) {
+      expect(p.texto.length).toBeGreaterThan(20);
+      expect(p.destino).toMatch(/^\//);
+    }
+  });
+  it('Como funciona resumido tem 5 passos', () => expect(pagina.comoFunciona.passos).toHaveLength(5));
+});

@@ -47,7 +47,12 @@ import Texto from './Texto.astro';
   .grade {
     display: grid;
     gap: var(--esp-6) var(--esp-5);
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .grade {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
   }
   .assinatura {
     grid-column: 1 / -1;
