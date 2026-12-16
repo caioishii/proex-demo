@@ -7,6 +7,7 @@ import {
   POLITICA_PRIVACIDADE_URL,
 } from '../conteudo/site';
 import { url } from '../lib/url';
+import Texto from './Texto.astro';
 ---
 <footer class="rodape">
   <div class="envoltorio grade">
@@ -18,10 +19,7 @@ import { url } from '../lib/url';
 
     <div class="coluna">
       <h2 class="rotulo">Contato</h2>
-      <p>
-        <a href={`mailto:${EMAIL_PROGRAMA}`}>{EMAIL_PROGRAMA}</a>
-        <span class="a-confirmar">a confirmar</span>
-      </p>
+      <p><Texto texto={`[CONFIRMAR: ${EMAIL_PROGRAMA}]`} /></p>
     </div>
 
     <nav class="coluna" aria-label="Rodapé">
@@ -90,20 +88,10 @@ import { url } from '../lib/url';
     display: grid;
     gap: var(--esp-1);
   }
-  a {
+  .rodape :global(a) {
     color: var(--branco);
   }
-  a:hover {
+  .rodape :global(a:hover) {
     color: var(--pessego);
-  }
-  .a-confirmar {
-    display: inline-block;
-    margin-left: var(--esp-1);
-    padding: 0 0.4em;
-    border-radius: 2px;
-    background: var(--pessego-claro);
-    color: var(--roxo-noite);
-    font-size: 0.8125rem;
-    font-weight: 600;
   }
 </style>

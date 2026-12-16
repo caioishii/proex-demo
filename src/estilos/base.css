@@ -174,3 +174,30 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* Marcação de conteúdo ainda não confirmado pela coordenação */
+.a-confirmar {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  border-radius: 2px;
+  background: var(--pessego-claro);
+  color: var(--roxo-noite);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+.pendencia .dica {
+  margin-left: 0.4em;
+  color: var(--cinza);
+  font-size: 0.92em;
+}
+.pendencia .dica::before {
+  content: '(';
+}
+.pendencia .dica::after {
+  content: ')';
+}

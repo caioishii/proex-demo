@@ -1,0 +1,26 @@
+---
+import { dividirPendencias } from '../lib/pendencias';
+
+interface Props {
+  texto: string;
+}
+const segmentos = dividirPendencias(Astro.props.texto);
+const ehEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+---
+{
+  segmentos.map((s) =>
+    s.tipo === 'texto' ? (
+      s.valor
+    ) : s.tipo === 'confirmar' ? (
+      <span class="confirmar">
+        {ehEmail(s.valor) ? <a href={`mailto:${s.valor}`}>{s.valor}</a> : s.valor}{' '}
+        <span class="a-confirmar">a confirmar</span>
+      </span>
+    ) : (
+      <span class="pendencia">
+        <span class="a-confirmar">a confirmar</span>
+        {s.dica && <span class="dica">{s.dica}</span>}
+      </span>
+    ),
+  )
+}
