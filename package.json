@@ -13,7 +13,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "astro check",
-    "formularios": "node scripts/sincronizar-formularios.mjs"
+    "formularios": "node scripts/sincronizar-formularios.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
