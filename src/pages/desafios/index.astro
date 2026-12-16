@@ -2,14 +2,178 @@
 import Base from '../../layouts/Base.astro';
 import Formulario from '../../componentes/Formulario.astro';
 import IconesFormulario from '../../componentes/IconesFormulario.astro';
+import Texto from '../../componentes/Texto.astro';
+import TopoPagina from '../../componentes/TopoPagina.astro';
+import { pagina } from '../../conteudo/desafios';
+
+const { oQueE, tipos, depois } = pagina;
 ---
-<Base titulo="Desafios" descricao="Desafios · PROEX UFSCar">
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
   <IconesFormulario />
-  <div class="envoltorio">
-    <h1>Desafios</h1>
-    <section aria-labelledby="t-cadastre">
-      <h2 id="t-cadastre">Cadastre um desafio</h2>
-      <Formulario id="desafios" />
-    </section>
-  </div>
+  <TopoPagina titulo={pagina.titulo} lead={pagina.lead}>
+    <a class="botao ir-form" href="#cadastro">{pagina.form.titulo}</a>
+  </TopoPagina>
+
+  <section class="secao" aria-labelledby="t-o-que-e">
+    <div class="envoltorio duas">
+      <div>
+        <h2 id="t-o-que-e" class="titulo-secao">{oQueE.titulo}</h2>
+        {oQueE.paragrafos.map((p) => <p class="paragrafo">{p}</p>)}
+      </div>
+      <p class="destaque">{oQueE.destaque}</p>
+    </div>
+  </section>
+
+  <section class="secao secao--nevoa" aria-labelledby="t-tipos">
+    <div class="envoltorio">
+      <h2 id="t-tipos" class="titulo-secao">{tipos.titulo}</h2>
+      <ul class="tipos" data-tipos>
+        {tipos.sociais.map((t) => (
+          <li>
+            <svg class="tipo-icone" width="32" height="32" aria-hidden="true"><use href={`#i-${t.icone}`} /></svg>
+            <h3>{t.titulo}</h3>
+            <p>{t.exemplos}</p>
+          </li>
+        ))}
+        <li class="privado">
+          <svg class="tipo-icone" width="32" height="32" aria-hidden="true"><use href={`#i-${tipos.privado.icone}`} /></svg>
+          <h3>{tipos.privado.titulo}</h3>
+          <p>{tipos.privado.exemplos}</p>
+          <p class="condicoes"><Texto texto={tipos.privado.condicoes} /></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-depois">
+    <div class="envoltorio">
+      <h2 id="t-depois" class="titulo-secao">{depois.titulo}</h2>
+      <p class="nota"><Texto texto={depois.nota} /></p>
+      <ol class="depois">
+        {depois.passos.map((p) => <li><p><Texto texto={p} /></p></li>)}
+      </ol>
+      <p class="ressalva"><Texto texto={depois.ressalva} /></p>
+    </div>
+  </section>
+
+  <section id="cadastro" class="cadastro" aria-labelledby="t-cadastro">
+    <div class="envoltorio">
+      <div class="bloco-form">
+        <h2 id="t-cadastro" class="titulo-form">{pagina.form.titulo}</h2>
+        <Formulario id="desafios" />
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .ir-form {
+    margin-top: var(--esp-6);
+  }
+  .duas {
+    display: grid;
+    gap: var(--esp-7);
+    align-items: end;
+  }
+  @media (min-width: 60rem) {
+    .duas {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--esp-8);
+    }
+  }
+  .paragrafo + .paragrafo {
+    margin-top: var(--esp-4);
+  }
+  .destaque {
+    padding: var(--esp-6);
+    background: var(--roxo-noite);
+    color: var(--branco);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-weight: 760;
+    font-stretch: var(--largura-titulo);
+    line-height: 1.08;
+    border-left: var(--traco) solid var(--pessego);
+  }
+
+  .tipos {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--preto);
+  }
+  @media (min-width: 40rem) {
+    .tipos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .tipos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .tipos li {
+    padding: var(--esp-6) var(--esp-5) var(--esp-6) 0;
+    border-bottom: 1px solid var(--nevoa);
+  }
+  .tipo-icone {
+    color: var(--roxo);
+    margin-bottom: var(--esp-4);
+  }
+  .tipos h3 {
+    margin-bottom: var(--esp-2);
+  }
+  .tipos p {
+    color: var(--cinza);
+  }
+  .privado {
+    background: var(--branco);
+    padding-left: var(--esp-5) !important;
+  }
+  .condicoes {
+    margin-top: var(--esp-3);
+    font-size: 1rem;
+  }
+
+  .nota {
+    margin: calc(var(--esp-6) * -0.5) 0 var(--esp-6);
+    font-size: 1rem;
+  }
+  .depois {
+    display: grid;
+    gap: var(--esp-6);
+    margin: 0 0 var(--esp-6);
+    padding: 0;
+    list-style: none;
+    counter-reset: d;
+  }
+  @media (min-width: 60rem) {
+    .depois {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .depois li {
+    counter-increment: d;
+    display: grid;
+    gap: var(--esp-3);
+    align-content: start;
+  }
+  .depois li::before {
+    content: counter(d);
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    font-stretch: var(--largura-cartaz);
+    line-height: 0.8;
+    color: var(--roxo);
+  }
+  .ressalva {
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--nevoa);
+    color: var(--cinza);
+  }
+  .cadastro {
+    padding-bottom: var(--esp-9);
+    scroll-margin-top: var(--esp-4);
+  }
+</style>

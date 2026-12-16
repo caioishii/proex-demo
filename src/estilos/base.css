@@ -204,3 +204,21 @@ a:hover {
 .pendencia .dica::after {
   content: ')';
 }
+
+/* Bloco que envolve um formulário nas páginas Participe e Desafios */
+.bloco-form {
+  padding: var(--esp-7) clamp(var(--esp-4), 4vw, var(--esp-8));
+  background: var(--nevoa-clara);
+  border-top: var(--traco) solid var(--roxo);
+}
+.bloco-form input[type='text'],
+.bloco-form input[type='email'],
+.bloco-form input[type='tel'],
+.bloco-form textarea,
+.bloco-form .opcao {
+  background: var(--branco);
+}
+.titulo-form {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--esp-6);
+}
