@@ -1,0 +1,162 @@
+---
+/**
+ * Barra da página (como nas páginas de produto): nome da página, links das seções
+ * e uma ação. Fica fixa abaixo da barra do topo e marca a seção visível.
+ */
+import { url } from '../lib/url';
+
+interface Props {
+  titulo: string;
+  secoes?: { id: string; rotulo: string }[];
+  acao?: { rotulo: string; href: string };
+}
+const { titulo, secoes = [], acao } = Astro.props;
+const hrefAcao = acao && (acao.href.startsWith('#') ? acao.href : url(acao.href));
+---
+<nav class:list={['barra-pagina', { 'barra-pagina--secoes': secoes.length > 0 }]} aria-label="Nesta página" data-barra-pagina>
+  <div class="envoltorio conteudo">
+    <p class="nome">{titulo}</p>
+    {
+      secoes.length > 0 && (
+        <ul class="secoes" data-secoes>
+          {secoes.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.rotulo}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {acao && <a class="botao botao--peq acao" href={hrefAcao} data-acao>{acao.rotulo}</a>}
+  </div>
+</nav>
+
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-barra-pagina]')) {
+    // Altura real das barras fixas, para os links #secao pararem logo abaixo delas.
+    const raiz = document.documentElement;
+    const cabecalho = document.querySelector<HTMLElement>('.cabecalho');
+    const medir = () =>
+      raiz.style.setProperty('--altura-barras', `${Math.ceil((cabecalho?.offsetHeight ?? 0) + nav.offsetHeight) + 16}px`);
+    new ResizeObserver(medir).observe(nav);
+    medir();
+
+    const lista = nav.querySelector<HTMLElement>('[data-secoes]');
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-secoes] a')];
+    if (!links.length) continue;
+    const alvos = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    const marcar = (id: string) => {
+      for (const a of links) {
+        if (a.hash === `#${id}`) {
+          a.setAttribute('aria-current', 'true');
+          // no celular a lista rola na horizontal: mantém o link atual à vista, sem rolar a página
+          if (lista && lista.scrollWidth > lista.clientWidth)
+            lista.scrollTo({ left: a.offsetLeft - lista.clientWidth / 2 + a.offsetWidth / 2 });
+        } else a.removeAttribute('aria-current');
+      }
+    };
+    // A seção atual é a última cujo topo já passou da barra (mais uma folga).
+    const atualizar = () => {
+      const limite = nav.getBoundingClientRect().bottom + innerHeight * 0.2;
+      let atual = alvos[0]?.id ?? '';
+      for (const el of alvos) if (el && el.getBoundingClientRect().top <= limite) atual = el.id;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) atual = alvos.at(-1)?.id ?? atual;
+      marcar(atual);
+    };
+    let pendente = false;
+    addEventListener(
+      'scroll',
+      () => {
+        if (pendente) return;
+        pendente = true;
+        requestAnimationFrame(() => {
+          pendente = false;
+          atualizar();
+        });
+      },
+      { passive: true },
+    );
+    addEventListener('hashchange', () => marcar(location.hash.slice(1)));
+    if (location.hash && links.some((a) => a.hash === location.hash)) marcar(location.hash.slice(1));
+    else atualizar();
+  }
+</script>
+
+<style>
+  .barra-pagina {
+    position: sticky;
+    top: var(--altura-topo);
+    z-index: 20;
+    background: var(--branco);
+    border-bottom: 1px solid rgb(200 209 219 / 0.6);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .barra-pagina {
+      background: rgb(255 255 255 / 0.78);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+  .conteudo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-5);
+    min-height: var(--altura-barra-pagina);
+  }
+  .nome {
+    flex: none;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .secoes {
+    display: flex;
+    gap: var(--esp-5);
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .secoes a {
+    display: block;
+    padding-block: var(--esp-2);
+    color: var(--cinza);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .secoes a:hover,
+  .secoes a[aria-current='true'] {
+    color: var(--preto);
+  }
+  .secoes a[aria-current='true'] {
+    font-weight: 600;
+  }
+  .acao {
+    flex: none;
+    margin-left: auto;
+  }
+  .secoes + .acao {
+    margin-left: 0;
+  }
+
+  /* Celular: nome e ação numa linha; seções rolando na horizontal na linha de baixo */
+  @media (max-width: 59.99rem) {
+    .barra-pagina--secoes .conteudo {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-top: var(--esp-2);
+    }
+    .barra-pagina--secoes .secoes {
+      order: 3;
+      flex: 1 0 100%;
+      margin: 0 calc(var(--margem) * -1);
+      padding: 0 var(--margem) var(--esp-1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: var(--esp-4);
+    }
+    .secoes::-webkit-scrollbar {
+      display: none;
+    }
+  }
+</style>

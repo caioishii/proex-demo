@@ -11,7 +11,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--esp-5);
+  scroll-padding-top: var(--altura-barras);
 }
 
 body {
@@ -220,4 +220,10 @@ a:hover {
 .titulo-form {
   font-size: var(--fs-h2);
   margin-bottom: var(--esp-6);
+}
+
+.botao--peq {
+  min-height: 2rem;
+  padding: 0.3rem 0.95rem;
+  font-size: 0.8125rem;
 }

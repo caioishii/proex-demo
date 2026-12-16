@@ -1,0 +1,24 @@
+---
+/** Título de abertura: a primeira frase em Instrument Sans, a continuação em Newsreader. */
+interface Props {
+  frase: string;
+  continuacao: string;
+}
+const { frase, continuacao } = Astro.props;
+---
+<h1 class="titulo-abertura"><span class="t-sans">{frase}</span> <span class="t-serifa">{continuacao}</span></h1>
+
+<style>
+  .titulo-abertura {
+    font-size: var(--fs-abertura);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .t-serifa {
+    font-family: var(--fonte-serifa);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+</style>

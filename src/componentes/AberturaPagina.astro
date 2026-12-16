@@ -1,0 +1,58 @@
+---
+/** Abertura das páginas: título de abertura e linha de apoio centralizados, e um painel de onda. */
+import Onda from './Onda.astro';
+import TituloAbertura from './TituloAbertura.astro';
+
+interface Props {
+  frase: string;
+  continuacao: string;
+  lead?: string;
+  semente: number;
+  origem: [number, number];
+  animada?: boolean;
+  /** largura/altura do painel da onda */
+  proporcao?: number;
+}
+const { frase, continuacao, lead, semente, origem, animada = false, proporcao = 3.4 } = Astro.props;
+---
+<section class="abertura">
+  <div class="envoltorio texto">
+    <TituloAbertura frase={frase} continuacao={continuacao} />
+    {lead && <p class="lead-abertura">{lead}</p>}
+    <slot />
+  </div>
+  <div class="envoltorio">
+    <Onda class="painel" semente={semente} origem={origem} proporcao={proporcao} animada={animada} />
+  </div>
+</section>
+
+<style>
+  .abertura {
+    padding-top: clamp(3rem, 1.5rem + 6vw, 7rem);
+  }
+  .texto {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--esp-5);
+    max-width: 62rem;
+  }
+  .lead-abertura {
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--cinza);
+  }
+  .texto :global(.acoes-abertura) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--esp-3);
+    margin-top: var(--esp-2);
+  }
+  .abertura :global(.painel) {
+    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    height: clamp(11rem, 6rem + 16vw, 22rem);
+    border-radius: var(--raio-bloco);
+  }
+</style>

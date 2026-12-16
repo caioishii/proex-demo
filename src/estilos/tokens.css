@@ -30,6 +30,12 @@
   --fs-h2: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
   --fs-h1: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
   --fs-cartaz: clamp(3.5rem, 0.9rem + 10.5vw, 10.5rem);
+  --fs-abertura: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+
+  /* Barras fixas no topo */
+  --altura-topo: 3.25rem;
+  --altura-barra-pagina: 3.25rem;
+  --altura-barras: calc(var(--altura-topo) + 1rem);
 
   /* Espaços (escala 4/8) */
   --esp-1: 0.25rem;
@@ -51,4 +57,14 @@
   --raio-campo: 12px;
   --raio-pilula: 999px;
   --traco: 4px; /* régua grossa de sinalização */
+}
+
+/* Com barra da página, os links #secao param abaixo das duas barras (o script mede o valor exato). */
+:root:has(.barra-pagina) {
+  --altura-barras: calc(var(--altura-topo) + var(--altura-barra-pagina) + 1rem);
+}
+@media (max-width: 59.99rem) {
+  :root:has(.barra-pagina--secoes) {
+    --altura-barras: calc(var(--altura-topo) + var(--altura-barra-pagina) + 3.5rem);
+  }
 }

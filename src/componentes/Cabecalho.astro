@@ -2,13 +2,9 @@
 import { NAVEGACAO } from '../conteudo/site';
 import { url } from '../lib/url';
 
-interface Props {
-  escuro?: boolean;
-}
-const { escuro = false } = Astro.props;
 const atual = Astro.url.pathname.replace(/\/?$/, '/');
 ---
-<header class:list={['cabecalho', { 'cabecalho--escuro': escuro }]}>
+<header class="cabecalho">
   <div class="envoltorio barra">
     <a class="marca" href={url('/')}>
       <span class="marca-sigla">PROEX</span>
@@ -60,51 +56,55 @@ const atual = Astro.url.pathname.replace(/\/?$/, '/');
 
 <style>
   .cabecalho {
-    position: relative;
-    z-index: 20;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     background: var(--branco);
-    border-bottom: 1px solid var(--nevoa);
+    border-bottom: 1px solid rgb(200 209 219 / 0.6);
   }
-  .cabecalho--escuro {
-    background: var(--roxo-noite);
-    border-bottom-color: transparent;
-    color: var(--branco);
+  /* Translúcido com desfoque onde houver suporte; sem suporte, branco sólido. */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .cabecalho {
+      background: rgb(255 255 255 / 0.78);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+  /* backdrop-filter prenderia o menu de tela cheia dentro da barra */
+  :global(body.menu-aberto) .cabecalho {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--branco);
   }
   .barra {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--esp-5);
-    min-height: 4.5rem;
+    height: var(--altura-topo);
   }
   .marca {
     display: inline-flex;
     align-items: baseline;
-    gap: var(--esp-2);
-    color: inherit;
+    gap: 0.35rem;
+    color: var(--preto);
     text-decoration: none;
     position: relative;
     z-index: 2;
   }
   .marca-sigla {
-    font-size: 1.75rem;
-    font-weight: 800;
-    font-stretch: var(--largura-cartaz);
-    letter-spacing: 0.01em;
-    line-height: 1;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   .marca-inst {
-    font-size: var(--fs-peq);
-    font-weight: 600;
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--cinza);
-  }
-  .cabecalho--escuro .marca-inst {
-    color: var(--lavanda);
   }
   .menu ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-1) var(--esp-5);
+    gap: var(--esp-1) var(--esp-6);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -112,21 +112,17 @@ const atual = Astro.url.pathname.replace(/\/?$/, '/');
   .menu a {
     display: block;
     padding-block: var(--esp-2);
-    color: inherit;
-    font-size: 1rem;
-    font-weight: 550;
+    color: var(--cinza);
+    font-size: 0.875rem;
     text-decoration: none;
-    border-bottom: 3px solid transparent;
+    transition: color 150ms ease;
   }
-  .menu a:hover {
-    border-bottom-color: var(--nevoa);
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    color: var(--preto);
   }
   .menu a[aria-current='page'] {
-    border-bottom-color: var(--roxo);
-  }
-  .cabecalho--escuro .menu a[aria-current='page'],
-  .cabecalho--escuro .menu a:hover {
-    border-bottom-color: var(--pessego);
+    font-weight: 600;
   }
   .abrir-menu {
     display: none;
@@ -139,33 +135,33 @@ const atual = Astro.url.pathname.replace(/\/?$/, '/');
       display: inline-flex;
       align-items: center;
       gap: var(--esp-2);
-      min-height: 2.75rem;
-      padding: 0 var(--esp-3);
-      border: 2px solid currentColor;
-      border-radius: var(--raio);
-      background: transparent;
-      color: inherit;
+      min-height: 2.5rem;
+      padding: 0 var(--esp-4);
+      border: 1px solid var(--nevoa);
+      border-radius: var(--raio-pilula);
+      background: var(--branco);
+      color: var(--preto);
       font: inherit;
+      font-size: 0.9375rem;
       font-weight: 600;
       cursor: pointer;
     }
     .abrir-menu-icone,
     .abrir-menu-icone::before {
       display: block;
-      width: 1.125rem;
-      height: 2px;
+      width: 1rem;
+      height: 1.5px;
       background: currentColor;
-      transition: transform 160ms ease;
     }
     .abrir-menu-icone {
       position: relative;
-      box-shadow: 0 -6px 0 currentColor;
-      transform: translateY(3px);
+      box-shadow: 0 -5px 0 currentColor;
+      transform: translateY(2.5px);
     }
     .abrir-menu-icone::before {
       content: '';
       position: absolute;
-      top: 6px;
+      top: 5px;
     }
     :global(html.js) .menu {
       display: none;
@@ -175,31 +171,33 @@ const atual = Astro.url.pathname.replace(/\/?$/, '/');
       position: fixed;
       inset: 0;
       z-index: 1;
-      padding: 7rem var(--margem) var(--esp-7);
+      padding: 6rem var(--margem) var(--esp-7);
       overflow-y: auto;
-      background: var(--roxo-noite);
-      color: var(--branco);
+      background: var(--branco);
+    }
+    /* Sem JS o menu continua visível, em linhas */
+    :global(html:not(.js)) .menu ul {
+      flex-wrap: wrap;
+      gap: 0 var(--esp-4);
+    }
+    :global(html:not(.js)) .barra {
+      height: auto;
+      flex-wrap: wrap;
+      padding-block: var(--esp-2);
     }
     .menu[data-aberto] ul {
       flex-direction: column;
-      gap: var(--esp-2);
+      gap: var(--esp-1);
     }
     .menu[data-aberto] a {
-      font-size: clamp(2rem, 9vw, 3rem);
-      font-weight: 760;
-      font-stretch: var(--largura-titulo);
-      line-height: 1.1;
+      color: var(--preto);
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
-    .menu[data-aberto] a[aria-current='page'],
-    .menu[data-aberto] a:hover {
-      border-bottom-color: var(--pessego);
-    }
-    :global(body.menu-aberto) .marca,
-    :global(body.menu-aberto) .abrir-menu {
-      color: var(--branco);
-    }
-    :global(body.menu-aberto) .marca-inst {
-      color: var(--lavanda);
+    .menu[data-aberto] a[aria-current='page'] {
+      color: var(--roxo);
     }
     :global(body.menu-aberto) {
       overflow: hidden;

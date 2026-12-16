@@ -1,26 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import IndiceLateral from '../../componentes/IndiceLateral.astro';
+import AberturaPagina from '../../componentes/AberturaPagina.astro';
+import BarraPagina from '../../componentes/BarraPagina.astro';
 import LinhaDoTempo from '../../componentes/LinhaDoTempo.astro';
 import Texto from '../../componentes/Texto.astro';
-import TopoPagina from '../../componentes/TopoPagina.astro';
 import { pagina } from '../../conteudo/o-programa';
 
 const secoes = [
-  { id: 'o-que-e', titulo: pagina.oQueE.titulo },
-  { id: 'curriculo', titulo: pagina.curriculo.titulo },
-  { id: 'ensino-pesquisa-extensao', titulo: pagina.tripe.titulo },
-  { id: 'como-funciona', titulo: pagina.comoFunciona.titulo },
-  { id: 'documentos', titulo: pagina.documentos.titulo },
+  { id: 'o-que-e', rotulo: pagina.oQueE.titulo },
+  { id: 'curriculo', rotulo: pagina.curriculo.titulo },
+  { id: 'ensino-pesquisa-extensao', rotulo: pagina.tripe.titulo },
+  { id: 'como-funciona', rotulo: pagina.comoFunciona.titulo },
+  { id: 'documentos', rotulo: pagina.documentos.titulo },
 ];
 ---
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
-  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+  <BarraPagina titulo={pagina.titulo} secoes={secoes} />
+  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} semente={11} origem={[0.06, 1.15]} />
 
   <div class="envoltorio leitura">
-    <aside class="lateral">
-      <IndiceLateral secoes={secoes} />
-    </aside>
 
     <article class="artigo">
       <section id="o-que-e" aria-labelledby="t-o-que-e">
@@ -76,19 +74,9 @@ const secoes = [
     gap: var(--esp-6);
     padding-block: var(--esp-7) var(--esp-9);
   }
-  @media (min-width: 60rem) {
-    .leitura {
-      grid-template-columns: 15rem minmax(0, 1fr);
-      gap: var(--esp-8);
-    }
-    .lateral {
-      position: sticky;
-      top: var(--esp-6);
-      align-self: start;
-    }
-  }
   .artigo {
-    max-width: var(--medida);
+    max-width: 42.5rem;
+    margin-inline: auto;
   }
   .artigo section + section {
     margin-top: var(--esp-8);
@@ -96,10 +84,6 @@ const secoes = [
   .artigo h2 {
     font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
     margin-bottom: var(--esp-5);
-    scroll-margin-top: var(--esp-6);
-  }
-  .artigo section {
-    scroll-margin-top: var(--esp-6);
   }
   .artigo p + p {
     margin-top: var(--esp-4);

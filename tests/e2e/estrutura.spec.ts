@@ -1,0 +1,53 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Páginas já no segundo visual (cresce a cada tarefa até cobrir as 6). */
+const CONVERTIDAS = ['o-programa/'];
+
+for (const caminho of CONVERTIDAS) {
+  test(`um só h1 com título de abertura: ${caminho}`, async ({ page }) => {
+    await page.goto(caminho);
+    const h1 = page.locator('h1');
+    await expect(h1).toHaveCount(1);
+    await expect(h1.locator('.t-sans')).toHaveCount(1);
+    await expect(h1.locator('.t-serifa')).toHaveCount(1);
+  });
+}
+
+async function tituloAbaixoDasBarras(page: Page, nome: string) {
+  const barra = page.locator('nav[aria-label="Nesta página"]');
+  await barra.getByRole('link', { name: nome, exact: true }).click();
+  const titulo = page.getByRole('heading', { level: 2, name: nome, exact: true });
+  await expect(titulo).toBeInViewport();
+  await page.waitForTimeout(400);
+  const caixaBarra = (await barra.boundingBox())!;
+  const caixaTitulo = (await titulo.boundingBox())!;
+  expect(caixaTitulo.y).toBeGreaterThanOrEqual(caixaBarra.y + caixaBarra.height - 1);
+  expect(caixaTitulo.y).toBeLessThan(page.viewportSize()!.height * 0.5);
+}
+
+test('link da barra da página deixa o título da seção visível abaixo das barras (computador)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('o-programa/');
+  await tituloAbaixoDasBarras(page, 'Documentos');
+});
+
+test('link da barra da página deixa o título da seção visível abaixo das barras (celular)', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('o-programa/');
+  await tituloAbaixoDasBarras(page, 'Documentos');
+});
+
+test('barra da página marca a seção visível', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('o-programa/#documentos');
+  const link = page.locator('nav[aria-label="Nesta página"]').getByRole('link', { name: 'Documentos', exact: true });
+  await expect(link).toHaveAttribute('aria-current', 'true');
+});
+
+test('barra do topo fica no topo ao rolar', async ({ page }) => {
+  await page.goto('o-programa/');
+  await page.mouse.wheel(0, 2000);
+  await page.waitForTimeout(300);
+  const topo = (await page.locator('header.cabecalho').boundingBox())!;
+  expect(Math.round(topo.y)).toBe(0);
+});

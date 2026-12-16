@@ -3,6 +3,7 @@ import type { Etapa, Link, Pagina } from './tipos';
 
 export const pagina: Pagina & {
   lead: string;
+  abertura: { frase: string; continuacao: string };
   oQueE: { titulo: string; paragrafos: string[] };
   curriculo: { titulo: string; destaque: string; destaqueFonte: string; paragrafos: string[] };
   tripe: { titulo: string; itens: Etapa[] };
@@ -13,6 +14,10 @@ export const pagina: Pagina & {
   descricao:
     'O que é o PROEX, por que a extensão faz parte do currículo e como um desafio real vira projeto na UFSCar.',
   lead: 'Extensão que faz parte da formação: estudantes e servidores da UFSCar enfrentando demandas reais da sociedade.',
+  abertura: {
+    frase: 'Extensão que faz parte da formação.',
+    continuacao: 'Estudantes e servidores da UFSCar diante de demandas reais da sociedade.',
+  },
 
   oQueE: {
     titulo: 'O que é',
