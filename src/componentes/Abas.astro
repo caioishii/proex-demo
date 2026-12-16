@@ -1,0 +1,118 @@
+---
+/**
+ * Abas ligadas ao endereço (#id). Sem JavaScript, todos os painéis aparecem um abaixo do outro.
+ * Uso: <Abas abas={[{id, rotulo}]}> <div slot="<id>">...</div> </Abas>
+ */
+interface Props {
+  abas: { id: string; rotulo: string }[];
+  rotulo: string;
+}
+const { abas, rotulo } = Astro.props;
+const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
+---
+<div class="abas" data-abas>
+  <div class="lista" role="tablist" aria-label={rotulo}>
+    {
+      abas.map((a, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`aba-${a.id}`}
+          aria-controls={a.id}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {a.rotulo}
+        </button>
+      ))
+    }
+  </div>
+  {abas.map((a, i) => <div class="painel" role="tabpanel" id={a.id} aria-labelledby={`aba-${a.id}`} tabindex="-1" set:html={conteudos[i]} />)}
+</div>
+
+<script>
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-abas]')) {
+    const abas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const paineis = abas.map((a) => document.getElementById(a.getAttribute('aria-controls')!)!);
+    const ids = paineis.map((p) => p.id);
+    const escolher = (i: number, opcoes: { focar?: boolean; endereco?: boolean } = {}) => {
+      abas.forEach((a, j) => {
+        a.setAttribute('aria-selected', String(i === j));
+        a.tabIndex = i === j ? 0 : -1;
+        paineis[j].hidden = i !== j;
+      });
+      if (opcoes.focar) abas[i].focus();
+      if (opcoes.endereco) history.replaceState(null, '', `#${ids[i]}`);
+    };
+    const doEndereco = () => {
+      let hash = '';
+      try {
+        hash = decodeURIComponent(location.hash.slice(1));
+      } catch {
+        hash = '';
+      }
+      const i = ids.indexOf(hash);
+      escolher(i >= 0 ? i : 0);
+      return i >= 0;
+    };
+    abas.forEach((aba, i) => {
+      aba.addEventListener('click', () => escolher(i, { endereco: true }));
+      aba.addEventListener('keydown', (e) => {
+        const n = abas.length;
+        const alvo =
+          e.key === 'ArrowRight' ? (i + 1) % n
+          : e.key === 'ArrowLeft' ? (i - 1 + n) % n
+          : e.key === 'Home' ? 0
+          : e.key === 'End' ? n - 1
+          : -1;
+        if (alvo >= 0) {
+          e.preventDefault();
+          escolher(alvo, { focar: true, endereco: true });
+        }
+      });
+    });
+    addEventListener('hashchange', doEndereco);
+    raiz.classList.add('ativo');
+    if (doEndereco()) raiz.scrollIntoView({ block: 'start' });
+  }
+</script>
+
+<style>
+  .lista {
+    display: none;
+  }
+  .abas.ativo .lista {
+    display: flex;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-7);
+    border-bottom: 2px solid var(--nevoa);
+  }
+  [role='tab'] {
+    margin-bottom: -2px;
+    padding: var(--esp-3) var(--esp-5);
+    border: 0;
+    border-bottom: var(--traco) solid transparent;
+    background: none;
+    color: var(--cinza);
+    font: inherit;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 760;
+    font-stretch: var(--largura-titulo);
+    cursor: pointer;
+  }
+  [role='tab']:hover {
+    color: var(--preto);
+  }
+  [role='tab'][aria-selected='true'] {
+    color: var(--roxo);
+    border-bottom-color: var(--roxo);
+  }
+  .painel:focus {
+    outline: none;
+  }
+  .abas:not(.ativo) .painel + .painel {
+    margin-top: var(--esp-9);
+    padding-top: var(--esp-7);
+    border-top: var(--traco) solid var(--preto);
+  }
+</style>

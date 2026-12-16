@@ -1,6 +1,158 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Abas from '../../componentes/Abas.astro';
+import Formulario from '../../componentes/Formulario.astro';
+import IconesFormulario from '../../componentes/IconesFormulario.astro';
+import Texto from '../../componentes/Texto.astro';
+import TopoPagina from '../../componentes/TopoPagina.astro';
+import { pagina } from '../../conteudo/participe';
+
+const [alunos, servidores] = pagina.publicos;
 ---
-<Base titulo="Participe" descricao="Participe · PROEX UFSCar">
-  <div class="envoltorio"><h1>Participe</h1></div>
+<Base titulo={pagina.titulo} descricao={pagina.descricao}>
+  <IconesFormulario />
+  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+
+  <div class="envoltorio corpo">
+    <Abas abas={pagina.publicos.map((p) => ({ id: p.id, rotulo: p.rotulo }))} rotulo="Quem vai se inscrever">
+      {
+        [alunos, servidores].map((p) => (
+          <div slot={p.id}>
+            <h2 class="titulo-painel">{p.rotulo}</h2>
+            <div class="apresentacao">
+              <div>
+                <p class="chamada">{p.chamada}</p>
+                <h3 class="rotulo">Quem pode participar</h3>
+                <p><Texto texto={p.quemPode} /></p>
+                {p.prazo && <p class="prazo"><Texto texto={p.prazo} /></p>}
+              </div>
+              <div>
+                <h3 class="rotulo">{p.listaTitulo}</h3>
+                <ul class="lista">
+                  {p.lista.map((item) => <li><Texto texto={item} /></li>)}
+                </ul>
+                <h3 class="rotulo">Como funciona</h3>
+                <p class="nota"><Texto texto={p.etapasNota} /></p>
+                <ol class="etapas">
+                  {p.etapas.map((e) => <li>{e}</li>)}
+                </ol>
+              </div>
+            </div>
+            <section class="bloco-form" aria-labelledby={`t-form-${p.id}`}>
+              <h3 id={`t-form-${p.id}`} class="titulo-form">{p.formTitulo}</h3>
+              <Formulario id={p.id} />
+            </section>
+          </div>
+        ))
+      }
+    </Abas>
+  </div>
 </Base>
+
+<style>
+  .corpo {
+    padding-block: var(--esp-7) var(--esp-9);
+  }
+  .titulo-painel {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--esp-6);
+  }
+  :global(.abas.ativo) .titulo-painel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .apresentacao {
+    display: grid;
+    gap: var(--esp-7);
+    margin-bottom: var(--esp-8);
+  }
+  @media (min-width: 60rem) {
+    .apresentacao {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--esp-8);
+    }
+  }
+  .chamada {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+    font-weight: 760;
+    font-stretch: var(--largura-titulo);
+    line-height: 1.02;
+    margin-bottom: var(--esp-6);
+    max-width: 18ch;
+  }
+  .rotulo {
+    font-size: 1.125rem;
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--roxo);
+    margin: var(--esp-6) 0 var(--esp-2);
+  }
+  .rotulo:first-of-type {
+    margin-top: 0;
+  }
+  .prazo {
+    margin-top: var(--esp-4);
+    font-weight: 600;
+  }
+  .lista,
+  .etapas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--esp-2);
+  }
+  .lista li {
+    position: relative;
+    padding-left: var(--esp-5);
+  }
+  .lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--roxo);
+  }
+  .nota {
+    font-size: 1rem;
+    margin-bottom: var(--esp-3);
+  }
+  .etapas {
+    counter-reset: e;
+  }
+  .etapas li {
+    counter-increment: e;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+  }
+  .etapas li::before {
+    content: counter(e);
+    font-weight: 800;
+    font-stretch: var(--largura-titulo);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    color: var(--roxo);
+  }
+  .bloco-form {
+    padding: var(--esp-7) clamp(var(--esp-4), 4vw, var(--esp-8));
+    background: var(--nevoa-clara);
+    border-top: var(--traco) solid var(--roxo);
+  }
+  .bloco-form :global(input[type='text']),
+  .bloco-form :global(input[type='email']),
+  .bloco-form :global(input[type='tel']),
+  .bloco-form :global(textarea),
+  .bloco-form :global(.opcao) {
+    background: var(--branco);
+  }
+  .titulo-form {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--esp-6);
+  }
+</style>
