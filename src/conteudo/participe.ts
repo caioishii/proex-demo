@@ -14,10 +14,14 @@ export interface Publico {
   formTitulo: string;
 }
 
-export const pagina: Pagina & { lead: string; publicos: Publico[] } = {
+export const pagina: Pagina & { lead: string; abertura: { frase: string; continuacao: string }; publicos: Publico[] } = {
   titulo: 'Participe',
   descricao: 'Inscrição de estudantes e servidores da UFSCar no PROEX.',
   lead: 'Para estudantes e servidores que querem usar o conhecimento da universidade em demandas reais da sociedade.',
+  abertura: {
+    frase: 'Participe do PROEX.',
+    continuacao: 'Leve o conhecimento da universidade a demandas reais da sociedade.',
+  },
 
   publicos: [
     {

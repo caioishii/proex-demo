@@ -24,3 +24,11 @@ test('bloco de contato com e-mail a confirmar e pendências marcadas', async ({ 
   for (const r of ['Telefone', 'Endereço', 'Redes sociais']) await expect(bloco.getByText(r, { exact: true })).toBeVisible();
   expect(await bloco.locator('.a-confirmar').count()).toBeGreaterThanOrEqual(4);
 });
+
+test('barra da página leva às perguntas e ao contato', async ({ page }) => {
+  await page.goto('contato/');
+  const barra = page.locator('nav[aria-label="Nesta página"]');
+  await expect(barra.getByRole('link', { name: 'Perguntas frequentes' })).toHaveAttribute('href', '#perguntas');
+  await expect(page.locator('#perguntas')).toHaveCount(1);
+  await expect(page.locator('#contato')).toHaveCount(1);
+});

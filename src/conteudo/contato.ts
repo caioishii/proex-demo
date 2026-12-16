@@ -10,12 +10,17 @@ export interface Pergunta {
 
 export const pagina: Pagina & {
   lead: string;
+  abertura: { frase: string; continuacao: string };
   perguntas: Pergunta[];
   contato: { titulo: string; itens: { rotulo: string; valor: string }[] };
 } = {
   titulo: 'Contato e dúvidas',
   descricao: 'Perguntas frequentes e canais de contato do PROEX, da UFSCar.',
   lead: 'As respostas para as dúvidas mais comuns. Se a sua não estiver aqui, fale com a coordenação.',
+  abertura: {
+    frase: 'Dúvidas sobre o PROEX?',
+    continuacao: 'As respostas para as mais comuns, e como falar com o programa.',
+  },
 
   perguntas: [
     {

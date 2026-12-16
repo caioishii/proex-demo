@@ -83,38 +83,49 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
   .lista {
     display: none;
   }
+  /* Controle segmentado em pílula, centralizado */
   .abas.ativo .lista {
     display: flex;
-    gap: var(--esp-2);
-    margin-bottom: var(--esp-7);
-    border-bottom: 2px solid var(--nevoa);
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.25rem;
+    margin: 0 auto var(--esp-8);
+    padding: 0.25rem;
+    border-radius: var(--raio-pilula);
+    background: var(--nevoa-clara);
   }
   [role='tab'] {
-    margin-bottom: -2px;
-    padding: var(--esp-3) var(--esp-5);
+    min-height: 2.75rem;
+    padding: 0.5rem 1.5rem;
     border: 0;
-    border-bottom: var(--traco) solid transparent;
+    border-radius: var(--raio-pilula);
     background: none;
     color: var(--cinza);
     font: inherit;
-    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
-    font-weight: 760;
-    font-stretch: var(--largura-titulo);
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
   [role='tab']:hover {
     color: var(--preto);
   }
   [role='tab'][aria-selected='true'] {
-    color: var(--roxo);
-    border-bottom-color: var(--roxo);
+    background: var(--roxo);
+    color: var(--branco);
   }
   .painel:focus {
     outline: none;
   }
+  /* Ao abrir #servidores o navegador rola até o painel: deixa a escolha de público à vista acima dele */
+  .abas.ativo .painel {
+    scroll-margin-top: calc(3.25rem + var(--esp-8));
+  }
   .abas:not(.ativo) .painel + .painel {
     margin-top: var(--esp-9);
     padding-top: var(--esp-7);
-    border-top: var(--traco) solid var(--preto);
+    border-top: 1px solid var(--nevoa);
   }
 </style>

@@ -1,19 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Texto from '../../componentes/Texto.astro';
-import TopoPagina from '../../componentes/TopoPagina.astro';
+import AberturaPagina from '../../componentes/AberturaPagina.astro';
+import BarraPagina from '../../componentes/BarraPagina.astro';
 import { pagina } from '../../conteudo/contato';
 import { url } from '../../lib/url';
 
 const { perguntas, contato } = pagina;
 const href = (h: string) => (h.startsWith('/') ? url(h) : h);
+const secoes = [
+  { id: 'perguntas', rotulo: 'Perguntas frequentes' },
+  { id: 'contato', rotulo: contato.titulo },
+];
 ---
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
-  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+  <BarraPagina titulo={pagina.titulo} secoes={secoes} />
+  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} semente={43} origem={[0.1, -0.15]} />
 
   <div class="envoltorio grade">
-    <section aria-labelledby="t-perguntas">
-      <h2 id="t-perguntas" class="titulo-secao">Perguntas frequentes</h2>
+    <section id="perguntas" aria-labelledby="t-perguntas">
+      <h2 id="t-perguntas" class="titulo-esquerda">Perguntas frequentes</h2>
       <div class="perguntas">
         {
           perguntas.map((p) => (
@@ -37,7 +43,7 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
       </div>
     </section>
 
-    <aside class="contato" data-contato aria-labelledby="t-contato">
+    <aside id="contato" class="contato" data-contato aria-labelledby="t-contato">
       <h2 id="t-contato">{contato.titulo}</h2>
       <dl>
         {
@@ -60,7 +66,7 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
   .grade {
     display: grid;
     gap: var(--esp-8);
-    padding-block: var(--esp-8) var(--esp-9);
+    padding-top: var(--esp-8);
     align-items: start;
   }
   @media (min-width: 60rem) {
@@ -69,7 +75,7 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
     }
     .contato {
       position: sticky;
-      top: var(--esp-5);
+      top: var(--altura-barras);
     }
   }
   .perguntas {
@@ -92,9 +98,9 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
   }
   .pergunta {
     font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-    font-weight: 700;
-    font-stretch: var(--largura-titulo);
-    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
   summary:hover .pergunta {
     color: var(--roxo);
@@ -111,8 +117,8 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
     content: '';
     position: absolute;
     inset: 50% 0 auto;
-    height: 3px;
-    margin-top: -1.5px;
+    height: 2px;
+    margin-top: -1px;
     background: var(--roxo);
     transition: transform 200ms ease;
   }
@@ -144,12 +150,13 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
 
   .contato {
     padding: var(--esp-6);
+    border-radius: var(--raio-bloco);
     background: var(--roxo-noite);
     color: var(--branco);
-    border-top: var(--traco) solid var(--pessego);
   }
   .contato h2 {
-    font-size: var(--fs-h3);
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
     margin-bottom: var(--esp-5);
   }
   .contato dl {
@@ -159,7 +166,7 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
   }
   .contato dt {
     font-size: var(--fs-peq);
-    font-weight: 650;
+    font-weight: 600;
     color: var(--pessego);
   }
   .contato dd {

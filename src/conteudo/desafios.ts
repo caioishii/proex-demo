@@ -9,6 +9,7 @@ export interface TipoDesafio {
 
 export const pagina: Pagina & {
   lead: string;
+  abertura: { frase: string; continuacao: string };
   oQueE: { titulo: string; paragrafos: string[]; destaque: string };
   tipos: { titulo: string; sociais: TipoDesafio[]; privado: TipoDesafio & { condicoes: string } };
   depois: { titulo: string; nota: string; passos: string[]; ressalva: string };
@@ -17,6 +18,10 @@ export const pagina: Pagina & {
   titulo: 'Desafios',
   descricao: 'Cadastre um problema real para estudantes e servidores da UFSCar trabalharem junto com você.',
   lead: 'Traga um problema real. Estudantes e servidores da UFSCar trabalham nele junto com você.',
+  abertura: {
+    frase: 'Traga um problema real.',
+    continuacao: 'Estudantes e servidores da UFSCar trabalham nele junto com você.',
+  },
 
   oQueE: {
     titulo: 'O que é um desafio',

@@ -61,3 +61,33 @@ test('pular para o conteúdo não muda a aba escolhida', async ({ page }) => {
   await page.goto(page.url().replace(/#.*$/, '') + '#conteudo');
   await expect(page.getByRole('tab', { name: 'Servidores' })).toHaveAttribute('aria-selected', 'true');
 });
+
+async function abaixoDasBarras(page: import('@playwright/test').Page, alvo: import('@playwright/test').Locator) {
+  await expect(alvo).toBeInViewport();
+  await page.waitForTimeout(400);
+  const barra = (await page.locator('nav[aria-label="Nesta página"]').boundingBox())!;
+  const caixa = (await alvo.boundingBox())!;
+  expect(caixa.y).toBeGreaterThanOrEqual(barra.y + barra.height - 1);
+  expect(caixa.y).toBeLessThan(page.viewportSize()!.height * 0.5);
+}
+
+test('barra da página tem só o título e o botão Inscrever-se', async ({ page }) => {
+  await page.goto('participe/');
+  const barra = page.locator('nav[aria-label="Nesta página"]');
+  await expect(barra.locator('[data-secoes]')).toHaveCount(0);
+  await expect(barra.getByRole('link')).toHaveCount(1);
+  await expect(barra.getByRole('link', { name: 'Inscrever-se' })).toBeVisible();
+});
+
+test('Inscrever-se leva ao formulário da aba ativa', async ({ page }) => {
+  await page.goto('participe/#servidores');
+  await page.locator('nav[aria-label="Nesta página"]').getByRole('link', { name: 'Inscrever-se' }).click();
+  await expect(page.getByRole('tab', { name: 'Servidores' })).toHaveAttribute('aria-selected', 'true');
+  await abaixoDasBarras(page, page.locator('#f-servidores-form'));
+});
+
+test('#servidores deixa a escolha de público visível abaixo das barras', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('participe/#servidores');
+  await abaixoDasBarras(page, page.getByRole('tablist'));
+});

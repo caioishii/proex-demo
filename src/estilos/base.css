@@ -150,18 +150,12 @@ a:hover {
   color: var(--roxo-noite);
 }
 
-/* Seção com régua grossa: a assinatura de sinalização do site */
+/* Seções */
 .secao {
   padding-block: var(--esp-9);
 }
 .secao--nevoa {
   background: var(--nevoa-clara);
-}
-.titulo-secao {
-  padding-top: var(--esp-4);
-  border-top: var(--traco) solid currentColor;
-  margin-bottom: var(--esp-6);
-  max-width: 22ch;
 }
 
 @media (prefers-reduced-motion: reduce) {

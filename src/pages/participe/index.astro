@@ -4,14 +4,16 @@ import Abas from '../../componentes/Abas.astro';
 import Formulario from '../../componentes/Formulario.astro';
 import IconesFormulario from '../../componentes/IconesFormulario.astro';
 import Texto from '../../componentes/Texto.astro';
-import TopoPagina from '../../componentes/TopoPagina.astro';
+import AberturaPagina from '../../componentes/AberturaPagina.astro';
+import BarraPagina from '../../componentes/BarraPagina.astro';
 import { pagina } from '../../conteudo/participe';
 
 const [alunos, servidores] = pagina.publicos;
 ---
 <Base titulo={pagina.titulo} descricao={pagina.descricao}>
   <IconesFormulario />
-  <TopoPagina titulo={pagina.titulo} lead={pagina.lead} />
+  <BarraPagina titulo={pagina.titulo} acao={{ rotulo: 'Inscrever-se', href: '#f-alunos-form' }} />
+  <AberturaPagina frase={pagina.abertura.frase} continuacao={pagina.abertura.continuacao} semente={101} origem={[0.5, 1.3]} />
 
   <div class="envoltorio corpo">
     <Abas abas={pagina.publicos.map((p) => ({ id: p.id, rotulo: p.rotulo }))} rotulo="Quem vai se inscrever">
@@ -49,9 +51,22 @@ const [alunos, servidores] = pagina.publicos;
   </div>
 </Base>
 
+<script>
+  // "Inscrever-se" leva ao formulário da aba escolhida.
+  const acao = document.querySelector<HTMLAnchorElement>('[data-barra-pagina] [data-acao]');
+  const abas = [...document.querySelectorAll<HTMLElement>('[role="tab"]')];
+  const atualizar = () => {
+    const ativa = abas.find((a) => a.getAttribute('aria-selected') === 'true');
+    if (acao && ativa) acao.hash = `#f-${ativa.getAttribute('aria-controls')}-form`;
+  };
+  const observador = new MutationObserver(atualizar);
+  for (const a of abas) observador.observe(a, { attributes: true, attributeFilter: ['aria-selected'] });
+  atualizar();
+</script>
+
 <style>
   .corpo {
-    padding-block: var(--esp-7) var(--esp-9);
+    padding-top: var(--esp-8);
   }
   .titulo-painel {
     font-size: var(--fs-h2);
@@ -77,16 +92,15 @@ const [alunos, servidores] = pagina.publicos;
   }
   .chamada {
     font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
-    font-weight: 760;
-    font-stretch: var(--largura-titulo);
-    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     margin-bottom: var(--esp-6);
     max-width: 18ch;
   }
   .rotulo {
     font-size: 1.125rem;
-    font-stretch: 100%;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0;
     color: var(--roxo);
     margin: var(--esp-6) 0 var(--esp-2);
@@ -115,8 +129,9 @@ const [alunos, servidores] = pagina.publicos;
     position: absolute;
     left: 0;
     top: 0.62em;
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
     background: var(--roxo);
   }
   .nota {
@@ -133,8 +148,7 @@ const [alunos, servidores] = pagina.publicos;
   }
   .etapas li::before {
     content: counter(e);
-    font-weight: 800;
-    font-stretch: var(--largura-titulo);
+    font-weight: 600;
     font-size: 1.375rem;
     line-height: 1.2;
     color: var(--roxo);

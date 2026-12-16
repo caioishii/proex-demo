@@ -13,3 +13,10 @@ test('o que acontece depois é uma lista ordenada de 3 passos', async ({ page })
   await page.goto('desafios/');
   await expect(page.locator('ol.depois > li')).toHaveCount(3);
 });
+
+test('barra da página com seções e botão Cadastrar um desafio', async ({ page }) => {
+  await page.goto('desafios/');
+  const barra = page.locator('nav[aria-label="Nesta página"]');
+  expect(await barra.locator('[data-secoes] a').count()).toBeGreaterThanOrEqual(3);
+  await expect(barra.getByRole('link', { name: 'Cadastrar um desafio' })).toHaveAttribute('href', '#cadastro');
+});
