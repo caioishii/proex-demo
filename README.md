@@ -2,9 +2,11 @@
 
 Versão de demonstração do site do **Programa Institucional de Inserção Curricular de Extensão (PROEX)** da Universidade Federal de São Carlos (UFSCar).
 
-> **O site oficial do PROEX está no Google Sites.** Este projeto existe para comparar: mostra como o mesmo conteúdo fica num site próprio, sem as limitações do Google Sites.
-
 No ar: https://caioishii.github.io/proex-demo/
+
+É só uma demonstração: os formulários não enviam nada ainda, mas futuramente será implementado.
+
+![Página inicial da demonstração](docs/imagens/inicio.png)
 
 ## O que tem aqui
 
