@@ -7,4 +7,6 @@ export default defineConfig({
   base: '/proex-demo',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  // Safari 15.4+: mantém o prefixo -webkit- do desfoque das barras.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari15.4'] } },
 });

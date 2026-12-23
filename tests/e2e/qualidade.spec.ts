@@ -8,7 +8,7 @@ for (const { caminho } of NAVEGACAO) {
   test(`axe sem violações: ${caminho}`, async ({ page }) => {
     await page.goto('.' + caminho);
     // O axe mede contraste com a opacidade do momento: espera a entrada da Início terminar
-    // (só animações por tempo e finitas; a deriva da onda é infinita e as dos passos seguem a rolagem).
+    // (só animações por tempo e finitas; as dos passos seguem a rolagem).
     await page.evaluate(() =>
       Promise.all(
         document

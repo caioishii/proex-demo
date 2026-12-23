@@ -27,7 +27,7 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
       ))
     }
   </div>
-  {abas.map((a, i) => <div class="painel" role="tabpanel" id={a.id} aria-labelledby={`aba-${a.id}`} tabindex="-1" set:html={conteudos[i]} />)}
+  {abas.map((a, i) => <div class="painel" id={a.id} tabindex="-1" set:html={conteudos[i]} />)}
 </div>
 
 <script>
@@ -35,6 +35,11 @@ const conteudos = await Promise.all(abas.map((a) => Astro.slots.render(a.id)));
     const abas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const paineis = abas.map((a) => document.getElementById(a.getAttribute('aria-controls')!)!);
     const ids = paineis.map((p) => p.id);
+    // Papéis só com JavaScript: sem ele não há abas, só os dois painéis em sequência.
+    paineis.forEach((p, i) => {
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', abas[i].id);
+    });
     const escolher = (i: number, opcoes: { focar?: boolean; endereco?: boolean } = {}) => {
       abas.forEach((a, j) => {
         a.setAttribute('aria-selected', String(i === j));

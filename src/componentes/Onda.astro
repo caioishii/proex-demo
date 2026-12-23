@@ -1,5 +1,5 @@
 ---
-/** Onda da marca (decorativa). O SVG é gerado no build; a deriva só existe com `animada`. */
+/** Onda da marca (decorativa). O SVG é gerado no build; com `animada`, os anéis se acomodam uma vez e param. */
 import { gerarOnda, type OpcoesOnda } from '../lib/onda';
 
 interface Props {
@@ -29,11 +29,12 @@ const svg = gerarOnda({ semente, origem, largura: 1000 * proporcao, altura: 1000
     max-width: none;
   }
   .onda--animada :global(.onda-aneis) {
-    animation: deriva 48s ease-in-out infinite alternate;
+    /* Uma vez só: movimento contínuo faria o navegador redesenhar o SVG a cada quadro. */
+    animation: acomodar 4.5s cubic-bezier(0.2, 0.7, 0.1, 1) both;
   }
-  @keyframes deriva {
-    to {
-      transform: rotate(4deg) scale(1.04);
+  @keyframes acomodar {
+    from {
+      transform: rotate(-4deg) scale(0.94);
     }
   }
   @media (prefers-reduced-motion: reduce) {

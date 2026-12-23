@@ -10,9 +10,8 @@ import fonteSerifa from '@fontsource-variable/newsreader/files/newsreader-latin-
 interface Props {
   titulo: string;
   descricao: string;
-  escuro?: boolean;
 }
-const { titulo, descricao, escuro = false } = Astro.props;
+const { titulo, descricao } = Astro.props;
 const tituloCompleto = titulo === 'Início' ? 'PROEX · UFSCar' : `${titulo} · PROEX UFSCar`;
 ---
 <!doctype html>
