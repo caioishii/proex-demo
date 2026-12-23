@@ -12,6 +12,7 @@
 
   /* Tons derivados (contraste AA conferido) */
   --cinza: #4a5260; /* texto secundário sobre branco/névoa clara: 7,9:1 */
+  --borda-campo: #7a8594; /* contorno de campos: 3,7:1 no branco e 3,3:1 na névoa clara */
   --lavanda: #cdbdf2; /* texto secundário sobre roxo-noite: 9,6:1 */
   --pessego-claro: #fee3c6; /* fundo da etiqueta "a confirmar" (texto roxo-noite) */
   --roxo-escuro: #45088a; /* hover de botão roxo */

@@ -28,4 +28,17 @@ describe('rascunho', () => {
     salvarRascunho('alunos', { nome: 'Ana', areas: ['Outro'], areas_outro: 'Cultura' });
     expect(lerRascunho('alunos', campos)).toEqual({ nome: 'Ana', areas: ['Outro'], areas_outro: 'Cultura' });
   });
+  it('corta textos acima do limite do campo', () => {
+    const comLimite = [
+      { nome: 'titulo', rotulo: 'Título', tipo: 'texto', max: 5 },
+      { nome: 'ingresso', rotulo: 'Ano', tipo: 'ano' },
+      ...campos,
+    ] as Campo[];
+    salvarRascunho('alunos', { titulo: 'abcdefgh', ingresso: '20245', areas_outro: 'x'.repeat(300), nome: 'y'.repeat(300) });
+    const r = lerRascunho('alunos', comLimite);
+    expect(r.titulo).toBe('abcde');
+    expect(r.ingresso).toBe('2024');
+    expect(r.areas_outro).toHaveLength(200);
+    expect(r.nome).toHaveLength(300);
+  });
 });

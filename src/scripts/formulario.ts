@@ -24,10 +24,13 @@ export function iniciarFormulario(raiz: HTMLElement): void {
   const btAvancar = form.querySelector<HTMLButtonElement>('[data-avancar]')!;
   const btEnviar = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
   const estadoRascunho = form.querySelector<HTMLElement>('[data-rascunho]')!;
+  const avisos = form.querySelector<HTMLElement>('[data-avisos]')!;
+  const btDescartar = form.querySelector<HTMLButtonElement>('[data-descartar]')!;
   const resumo = form.querySelector<HTMLElement>('[data-resumo]')!;
   const id = (s: string) => document.getElementById(`f-${cfg.id}-${s}`);
   const porNome = new Map(cfg.campos.map((c) => [c.nome, c]));
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let inicio = Date.now();
   let atual = 0;
 
   const marcados = (nome: string) =>
@@ -60,11 +63,18 @@ export function iniciarFormulario(raiz: HTMLElement): void {
     grupo?.querySelectorAll('input').forEach((i) => (msg ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
   }
 
+  /** Só troca o texto quando ele muda, para o leitor de tela não repetir o aviso a cada tecla. */
+  function avisarRascunho(texto: string) {
+    if (estadoRascunho.textContent !== texto) estadoRascunho.textContent = texto;
+  }
+
   /** Valida a etapa; foca o primeiro problema. */
   function checar(i: number): boolean {
     let primeiro: HTMLElement | null = null;
+    let erros = 0;
     const marcar = (chave: string, msg: string | null, foco: HTMLElement | null) => {
       mostrarErro(chave, msg);
+      if (msg) erros++;
       if (msg && !primeiro) primeiro = foco;
     };
     if (etapas[i].hasAttribute('data-revisao')) {
@@ -83,6 +93,7 @@ export function iniciarFormulario(raiz: HTMLElement): void {
           marcar(`${nome}_outro`, textoOutro(c) ? null : 'Conte qual é.', id(`${nome}_outro`));
       }
     }
+    avisos.textContent = erros === 0 ? '' : erros === 1 ? '1 campo precisa de correção.' : `${erros} campos precisam de correção.`;
     (primeiro as HTMLElement | null)?.focus();
     return !primeiro;
   }
@@ -90,10 +101,16 @@ export function iniciarFormulario(raiz: HTMLElement): void {
   function atualizarVisibilidade() {
     for (const c of cfg.campos) {
       const caixa = form.querySelector<HTMLElement>(`[data-campo="${CSS.escape(c.nome)}"]`);
-      if (caixa && c.mostrarSe) caixa.hidden = !visivel(c);
+      if (caixa && c.mostrarSe) {
+        caixa.hidden = !visivel(c);
+        if (caixa.hidden) mostrarErro(c.nome, null);
+      }
       const outro = opcaoOutro(c);
       const caixaOutro = form.querySelector<HTMLElement>(`[data-outro="${CSS.escape(c.nome)}"]`);
-      if (outro && caixaOutro) caixaOutro.hidden = !marcados(c.nome).includes(outro.valor);
+      if (outro && caixaOutro) {
+        caixaOutro.hidden = !marcados(c.nome).includes(outro.valor);
+        if (caixaOutro.hidden) mostrarErro(`${c.nome}_outro`, null);
+      }
     }
     form.querySelectorAll<HTMLElement>('[data-contador]').forEach((s) => {
       const c = porNome.get(s.dataset.contador!)!;
@@ -158,7 +175,21 @@ export function iniciarFormulario(raiz: HTMLElement): void {
         if (el) el.value = v;
       }
     }
-    estadoRascunho.textContent = 'Continuamos de onde você parou: o rascunho fica salvo só neste navegador.';
+    avisarRascunho('Continuamos de onde você parou: o rascunho fica salvo só neste navegador.');
+    btDescartar.hidden = false;
+  }
+
+  /** Volta o formulário ao começo, vazio e sem erros. */
+  function recomecar(aviso: string) {
+    form.reset();
+    form.querySelectorAll('.erro').forEach((p) => (p.textContent = ''));
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    avisos.textContent = '';
+    avisarRascunho(aviso);
+    btDescartar.hidden = true;
+    inicio = Date.now();
+    atualizarVisibilidade();
+    mostrar(0);
   }
 
   form.addEventListener('input', (e) => {
@@ -168,11 +199,17 @@ export function iniciarFormulario(raiz: HTMLElement): void {
     if (id(`${chave}-err`)?.textContent) mostrarErro(chave, null);
     atualizarVisibilidade();
     salvarRascunho(cfg.id, coletar());
-    estadoRascunho.textContent = 'Rascunho salvo neste navegador.';
+    avisarRascunho('Rascunho salvo neste navegador.');
+    btDescartar.hidden = false;
   });
 
   btAvancar.addEventListener('click', () => {
     if (checar(atual)) mostrar(atual + 1);
+  });
+  btDescartar.addEventListener('click', () => {
+    if (!confirm('Descartar o rascunho? O que você preencheu neste formulário será apagado.')) return;
+    apagarRascunho(cfg.id);
+    recomecar('Rascunho descartado.');
   });
   btVoltar.addEventListener('click', () => mostrar(atual - 1));
   form.addEventListener('click', (e) => {
@@ -193,7 +230,7 @@ export function iniciarFormulario(raiz: HTMLElement): void {
     if (cfg.endpoint) {
       // Envio real (desligado nesta demonstração: ENDPOINT vazio em src/config.ts).
       try {
-        const corpo = new URLSearchParams({ form: cfg.id, aceite: 'Concordo', tempo: '5000', site: '' });
+        const corpo = new URLSearchParams({ form: cfg.id, aceite: 'Concordo', tempo: String(Date.now() - inicio), site: '' });
         for (const c of cfg.campos) corpo.append(c.nome, legivel(c));
         const r = await (await fetch(cfg.endpoint, { method: 'POST', body: corpo })).json();
         if (!r.ok) throw new Error(r.erro);
@@ -201,7 +238,7 @@ export function iniciarFormulario(raiz: HTMLElement): void {
         aviso = 'Enviamos uma confirmação para o seu e-mail.';
       } catch {
         btEnviar.disabled = false;
-        estadoRascunho.textContent = 'Não conseguimos enviar agora. Verifique sua conexão e tente de novo: seus dados continuam aqui.';
+        avisarRascunho('Não conseguimos enviar agora. Verifique sua conexão e tente de novo: seus dados continuam aqui.');
         return;
       }
     }
@@ -227,12 +264,9 @@ export function iniciarFormulario(raiz: HTMLElement): void {
   });
 
   fim.querySelector('[data-outro-envio]')!.addEventListener('click', () => {
-    form.reset();
-    estadoRascunho.textContent = '';
-    atualizarVisibilidade();
     fim.hidden = true;
     form.hidden = false;
-    mostrar(0);
+    recomecar('');
   });
 
   restaurar();

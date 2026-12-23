@@ -44,6 +44,12 @@ export interface DefFormulario {
   etapas: Etapa[];
 }
 
+/** Limite do texto livre "Qual?" da opção Outro. */
+export const LIMITE_OUTRO = 200;
+
+/** Quantos caracteres o campo de texto aceita (o mesmo valor do maxlength). */
+export const limiteDe = (c: Campo): number => (c.tipo === 'ano' ? 4 : (c.max ?? Infinity));
+
 export type IdFormulario = 'alunos' | 'servidores' | 'desafios';
 
 export const ehEscolha = (c: Campo) => c.tipo === 'escolha' || c.tipo === 'multi' || c.tipo === 'cartoes';

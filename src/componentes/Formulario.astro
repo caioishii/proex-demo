@@ -1,7 +1,7 @@
 ---
 import { ENDPOINT } from '../config';
 import { prepararFormulario } from '../lib/formularios/preparar';
-import { ehEscolha, type Campo, type IdFormulario } from '../lib/formularios/tipos';
+import { ehEscolha, LIMITE_OUTRO, type Campo, type IdFormulario } from '../lib/formularios/tipos';
 import Texto from './Texto.astro';
 
 interface Props {
@@ -88,13 +88,13 @@ const totalEtapas = def.etapas.length + 1;
                       {c.tipo === 'multi' && <span class="opcional"> (pode marcar mais de uma)</span>}
                     </legend>
                     <div class:list={['opcoes', `opcoes--${c.tipo}`]} style={`--colunas:${c.colunas ?? 2}`}>
-                      {c.opcoes!.map((o, k) => (
+                      {c.opcoes!.map((o) => (
                         <label class:list={['opcao', { 'com-icone': !!o.icone }]}>
                           <input
                             type={c.tipo === 'multi' ? 'checkbox' : 'radio'}
                             name={c.nome}
                             value={o.valor}
-                            aria-describedby={k === 0 ? p(`${c.nome}-err`) : undefined}
+                            aria-describedby={p(`${c.nome}-err`)}
                           />
                           {o.icone && (
                             <span class="opcao-icone" aria-hidden="true">
@@ -108,14 +108,14 @@ const totalEtapas = def.etapas.length + 1;
                         </label>
                       ))}
                     </div>
-                    <p class="erro" id={p(`${c.nome}-err`)} aria-live="polite" />
+                    <p class="erro" id={p(`${c.nome}-err`)} />
                     {c.opcoes!.some((o) => o.outro) && (
                       <div class="campo campo-outro" data-outro={c.nome} hidden>
                         <label for={p(`${c.nome}_outro`)}>
                           Qual?<span class="obrig" aria-hidden="true">*</span>
                         </label>
-                        <input type="text" id={p(`${c.nome}_outro`)} name={`${c.nome}_outro`} maxlength="200" aria-describedby={p(`${c.nome}_outro-err`)} />
-                        <p class="erro" id={p(`${c.nome}_outro-err`)} aria-live="polite" />
+                        <input type="text" id={p(`${c.nome}_outro`)} name={`${c.nome}_outro`} maxlength={LIMITE_OUTRO} aria-describedby={p(`${c.nome}_outro-err`)} />
+                        <p class="erro" id={p(`${c.nome}_outro-err`)} />
                       </div>
                     )}
                   </fieldset>
@@ -132,7 +132,7 @@ const totalEtapas = def.etapas.length + 1;
                     ) : (
                       <input type={tipoInput(c)} id={p(c.nome)} name={c.nome} maxlength={c.max} aria-describedby={descritores(c)} {...extras(c)} />
                     )}
-                    <p class="erro" id={p(`${c.nome}-err`)} aria-live="polite" />
+                    <p class="erro" id={p(`${c.nome}-err`)} />
                   </div>
                 ),
               )}
@@ -152,7 +152,7 @@ const totalEtapas = def.etapas.length + 1;
           <input type="checkbox" id={p('aceite')} name="aceite" aria-describedby={p('aceite-err')} />
           <span>Li o aviso sobre os dados e autorizo o uso deles para fins do programa.</span>
         </label>
-        <p class="erro" id={p('aceite-err')} aria-live="polite"></p>
+        <p class="erro" id={p('aceite-err')}></p>
       </div>
     </section>
 
@@ -161,7 +161,11 @@ const totalEtapas = def.etapas.length + 1;
       <button type="button" class="botao" data-avancar>Avançar</button>
       <button type="submit" class="botao" data-enviar hidden>{def.botao}</button>
     </div>
-    <p class="estado-rascunho" data-rascunho aria-live="polite"></p>
+    <p class="visualmente-oculto" role="status" data-avisos></p>
+    <div class="rascunho">
+      <p class="estado-rascunho" role="status" data-rascunho></p>
+      <button type="button" class="descartar" data-descartar hidden>Descartar rascunho</button>
+    </div>
   </form>
 
   <section class="fim" data-fim aria-labelledby={p('hfim')} hidden>
@@ -186,7 +190,7 @@ const totalEtapas = def.etapas.length + 1;
 
 <style>
   .formulario {
-    --borda: 2px solid var(--nevoa);
+    --borda: 2px solid var(--borda-campo);
     max-width: 52rem;
   }
   .sem-js {
@@ -363,6 +367,7 @@ const totalEtapas = def.etapas.length + 1;
   }
   .erro::before {
     content: '! ';
+    content: '! ' / ''; /* sinal só visual: o leitor de tela lê a mensagem */
     display: inline-grid;
     place-items: center;
     width: 1.25em;
@@ -536,10 +541,31 @@ const totalEtapas = def.etapas.length + 1;
   .acoes [hidden] {
     display: none;
   }
-  .estado-rascunho {
+  .rascunho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--esp-3);
     margin-top: var(--esp-3);
     font-size: var(--fs-peq);
     color: var(--cinza);
+  }
+  .estado-rascunho {
+    margin: 0;
+  }
+  .descartar {
+    min-height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--roxo);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .descartar[hidden] {
+    display: none;
   }
 
   /* Tela final */
